@@ -1,0 +1,4563 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedCare Expo Radar｜輔具・長照・遠距與智慧醫療展覽雷達</title>
+  <meta name="description" content="僅收錄國內外輔具、長照、遠距醫療與智慧醫療展覽公告資訊。每 3 天自動抓取更新，內建互動地圖、展場交通指南與一日雙展最佳路程規劃。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  /* Dreamy Light Blue-Purple Palette */
+  --bg-base: #f4f2ff;
+  --bg-gradient: linear-gradient(135deg, #eef4ff 0%, #f3edff 48%, #e9f2ff 100%);
+  --ink-primary: #1e1b4b;
+  --ink-secondary: #4a4575;
+  --ink-muted: #7670a0;
+
+  --accent-indigo: #6366f1;
+  --accent-lavender: #8b5cf6;
+  --accent-periwinkle: #818cf8;
+  --accent-sky: #38bdf8;
+  --accent-gradient: linear-gradient(135deg, #60a5fa 0%, #818cf8 50%, #a855f7 100%);
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(165, 180, 252, 0.42);
+  --glass-border-hover: rgba(139, 92, 246, 0.55);
+  --glass-shadow: 0 14px 40px -12px rgba(99, 102, 241, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-shadow-hover: 0 22px 48px -12px rgba(124, 58, 237, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  --font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background: var(--bg-gradient);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Dreamy Aurora Background */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+  opacity: 0.68;
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 560px;
+  height: 560px;
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.72) 0%, rgba(196, 181, 253, 0.35) 60%, transparent 100%);
+  animation: floatOrb1 24s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 620px;
+  height: 620px;
+  top: 10%;
+  right: -180px;
+  background: radial-gradient(circle, rgba(216, 180, 254, 0.72) 0%, rgba(165, 180, 252, 0.35) 65%, transparent 100%);
+  animation: floatOrb2 28s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 520px;
+  height: 520px;
+  bottom: -180px;
+  left: 28%;
+  background: radial-gradient(circle, rgba(186, 230, 253, 0.7) 0%, rgba(221, 214, 254, 0.45) 65%, transparent 100%);
+  animation: floatOrb3 26s ease-in-out infinite alternate;
+}
+
+.sparkle-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(129, 140, 248, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 25%, black 30%, transparent 82%);
+}
+
+@keyframes floatOrb1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(65px, 45px) scale(1.08); }
+}
+
+@keyframes floatOrb2 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-70px, 60px) scale(1.06); }
+}
+
+@keyframes floatOrb3 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(45px, -55px) scale(1.08); }
+}
+
+.container {
+  width: min(1220px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* Glass Panel Base */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-xl);
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: rgba(244, 242, 255, 0.68);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.22);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(224, 231, 255, 0.85));
+  border: 1px solid rgba(165, 180, 252, 0.6);
+  box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.3);
+}
+
+.brand-name {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+
+.pill-btn:hover {
+  transform: translateY(-1px);
+}
+
+.pill-btn-primary {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(99, 102, 241, 0.52);
+}
+
+.pill-btn-primary:hover {
+  box-shadow: 0 12px 26px -6px rgba(124, 58, 237, 0.58);
+}
+
+.pill-btn-soft {
+  background: linear-gradient(135deg, rgba(224, 231, 255, 0.92), rgba(243, 232, 255, 0.92));
+  color: #4338ca;
+  border-color: rgba(165, 180, 252, 0.65);
+}
+
+.pill-btn-soft:hover {
+  border-color: rgba(139, 92, 246, 0.75);
+  box-shadow: 0 8px 20px -8px rgba(139, 92, 246, 0.35);
+}
+
+.pill-btn-glass {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink-secondary);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: pulseGlow 2.4s infinite;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+/* Main Layout */
+.main-content {
+  padding: 28px 0 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Hero */
+.hero-card {
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 88% 12%, rgba(196, 181, 253, 0.25), transparent 45%);
+}
+
+.hero-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dream-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.85);
+  color: #4c1d95;
+  border: 1px solid rgba(196, 181, 253, 0.6);
+}
+
+.dream-tag-accent {
+  background: rgba(237, 233, 254, 0.9);
+  color: #5b21b6;
+}
+
+.dream-tag-sky {
+  background: rgba(224, 242, 254, 0.9);
+  color: #0369a1;
+  border-color: rgba(125, 211, 252, 0.6);
+}
+
+.hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #3b82f6 0%, #6366f1 46%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-desc {
+  margin: 0 0 22px;
+  max-width: 78ch;
+  color: var(--ink-secondary);
+  font-size: 0.98rem;
+}
+
+/* Search Box */
+.search-box-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-input-shell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(165, 180, 252, 0.65);
+  border-radius: 18px;
+  padding: 7px 8px 7px 16px;
+  box-shadow: 0 10px 28px -12px rgba(99, 102, 241, 0.25);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input-shell:focus-within {
+  border-color: var(--accent-lavender);
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.22), 0 12px 30px -12px rgba(99, 102, 241, 0.3);
+}
+
+.search-icon {
+  color: #7c3aed;
+  flex-shrink: 0;
+}
+
+.search-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.97rem;
+  color: var(--ink-primary);
+  padding: 6px 0;
+}
+
+.search-input::placeholder {
+  color: #8b85b3;
+}
+
+.clear-search-btn {
+  border: none;
+  background: rgba(224, 231, 255, 0.8);
+  color: #4338ca;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.inline-discover-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent-gradient);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.inline-discover-btn:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.quick-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-label {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.quick-chip {
+  border: 1px solid rgba(165, 180, 252, 0.55);
+  background: rgba(255, 255, 255, 0.72);
+  color: #4338ca;
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.quick-chip:hover {
+  background: rgba(224, 231, 255, 0.95);
+  border-color: #8b5cf6;
+  transform: translateY(-1px);
+}
+
+/* KPI Strip */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-num {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+/* Filter Panel */
+.filter-panel {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(165, 180, 252, 0.55);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent-lavender);
+  color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
+.filter-chip.active {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px -6px rgba(99, 102, 241, 0.55);
+}
+
+.chip-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(99, 102, 241, 0.12);
+  color: inherit;
+}
+
+.filter-chip.active .chip-count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.filter-row-secondary {
+  padding-top: 14px;
+  border-top: 1px dashed rgba(165, 180, 252, 0.45);
+  align-items: center;
+}
+
+.filter-inline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.dream-select {
+  font-family: inherit;
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(165, 180, 252, 0.6);
+  border-radius: 12px;
+  padding: 7px 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.dream-select:focus {
+  border-color: var(--accent-lavender);
+}
+
+.view-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.view-toggle {
+  display: inline-flex;
+  background: rgba(224, 231, 255, 0.6);
+  border: 1px solid rgba(165, 180, 252, 0.45);
+  border-radius: 12px;
+  padding: 3px;
+}
+
+.view-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.view-btn.active {
+  background: #ffffff;
+  color: #4338ca;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.16);
+}
+
+.reset-btn {
+  border: 1px solid rgba(196, 181, 253, 0.65);
+  background: rgba(255, 255, 255, 0.72);
+  color: #6d28d9;
+  border-radius: 12px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: rgba(243, 232, 255, 0.9);
+}
+
+/* Results Toolbar */
+.results-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.results-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+/* Exhibition Grid */
+.expo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.expo-grid.timeline-view {
+  grid-template-columns: 1fr;
+}
+
+.expo-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  position: relative;
+}
+
+.expo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.expo-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.expo-badges-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.region-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.region-domestic {
+  background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.region-intl {
+  background: linear-gradient(135deg, #f3e8ff, #e0e7ff);
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
+}
+
+.countdown-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(125, 211, 252, 0.7);
+  color: #0284c7;
+}
+
+.countdown-badge.live {
+  background: linear-gradient(135deg, #dcfce7, #d1fae5);
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+.countdown-badge.ended {
+  background: rgba(241, 245, 249, 0.85);
+  border-color: #cbd5e1;
+  color: #64748b;
+}
+
+.bookmark-btn {
+  border: 1px solid rgba(196, 181, 253, 0.55);
+  background: rgba(255, 255, 255, 0.82);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.bookmark-btn:hover {
+  transform: scale(1.08);
+}
+
+.bookmark-btn.saved {
+  background: linear-gradient(135deg, #ede9fe, #fef3c7);
+  border-color: #a78bfa;
+}
+
+.expo-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.expo-title-en {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: -6px;
+}
+
+.expo-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(196, 181, 253, 0.3);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.expo-meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.expo-meta-date {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #4338ca;
+}
+
+.expo-cat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cat-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+}
+
+.cat-輔具 { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+.cat-長照 { background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; }
+.cat-遠距醫療 { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+.cat-智慧醫療 { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+
+.expo-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.expo-card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(165, 180, 252, 0.45);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-btn {
+  border: 1px solid rgba(165, 180, 252, 0.6);
+  background: rgba(255, 255, 255, 0.85);
+  color: #4338ca;
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.mini-btn:hover {
+  background: #eef2ff;
+  border-color: #8b5cf6;
+}
+
+.mini-btn-primary {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.mini-btn-primary:hover {
+  opacity: 0.92;
+  background: var(--accent-gradient);
+}
+
+/* Timeline Layout Tweaks */
+.expo-grid.timeline-view .expo-card {
+  display: grid;
+  grid-template-columns: 230px 1fr auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.expo-grid.timeline-view .expo-desc {
+  -webkit-line-clamp: 2;
+}
+
+.expo-grid.timeline-view .expo-card-footer {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 0;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Highlight mark */
+mark {
+  background: linear-gradient(120deg, rgba(167, 139, 250, 0.35), rgba(125, 211, 252, 0.42));
+  color: #1e1b4b;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 46px 24px;
+  text-align: center;
+}
+
+.empty-orb {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.empty-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid rgba(167, 139, 250, 0.25);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  padding: 20px 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.text-link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #5b21b6;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(30, 27, 75, 0.36);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: min(640px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 28px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.modal-card-wide {
+  width: min(820px, 100%);
+}
+
+.modal-close {
+  position: sticky;
+  float: right;
+  top: 0;
+  border: 1px solid rgba(165, 180, 252, 0.55);
+  background: rgba(244, 242, 255, 0.95);
+  color: var(--ink-primary);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.modal-head h2 {
+  margin: 10px 0 6px;
+  font-size: 1.4rem;
+}
+
+.modal-subtitle {
+  margin: 0 0 18px;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+/* Live Search Modal */
+.live-search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.live-search-input {
+  flex: 1;
+  border: 1.5px solid rgba(165, 180, 252, 0.75);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.live-search-input:focus {
+  border-color: var(--accent-lavender);
+}
+
+.live-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.live-status {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(238, 242, 255, 0.85);
+  color: #3730a3;
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+}
+
+.live-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.live-result-item {
+  border: 1px solid rgba(165, 180, 252, 0.55);
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.live-result-item h4 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.live-result-meta {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Sync Modal */
+.sync-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.sync-box {
+  background: rgba(244, 242, 255, 0.65);
+  border: 1px solid rgba(165, 180, 252, 0.45);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.sync-box h4 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+}
+
+.sync-kv {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.sync-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.sources-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.source-item {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+
+.deploy-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.deploy-steps p {
+  margin: 4px 0 0;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background: rgba(224, 231, 255, 0.75);
+  color: #4338ca;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Detail Modal Content */
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.detail-cell {
+  background: rgba(244, 242, 255, 0.75);
+  border: 1px solid rgba(165, 180, 252, 0.4);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+}
+
+.detail-cell span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.detail-highlights {
+  background: rgba(238, 242, 255, 0.65);
+  border-left: 4px solid var(--accent-lavender);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  margin: 14px 0;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.detail-tag {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(165, 180, 252, 0.5);
+  color: #4338ca;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Interactive Map & One-Day Two-Expo Route Studio */
+.map-studio {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.studio-title {
+  margin: 8px 0 0;
+  font-size: 1.32rem;
+  font-weight: 700;
+}
+
+.map-zoom-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.map-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.expo-map {
+  width: 100%;
+  min-height: 460px;
+  height: 100%;
+  border-radius: 18px;
+  border: 1.5px solid rgba(165, 180, 252, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 12px 28px -12px rgba(99, 102, 241, 0.22);
+  background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+  z-index: 1;
+}
+
+.map-fallback {
+  min-height: 420px;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(165, 180, 252, 0.65);
+  background: rgba(255, 255, 255, 0.65);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 24px;
+  color: var(--ink-secondary);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  padding: 2px 4px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.dot-domestic { background: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22); }
+.dot-intl { background: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22); }
+
+.legend-line {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-top: 3px dashed #6366f1;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Custom Leaflet Markers & Popups */
+.custom-expo-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.36);
+}
+
+.custom-expo-pin span {
+  transform: rotate(45deg);
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.pin-domestic {
+  background: linear-gradient(135deg, #38bdf8, #4f46e5);
+}
+
+.pin-intl {
+  background: linear-gradient(135deg, #818cf8, #9333ea);
+}
+
+.route-step-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #a855f7);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: var(--ink-primary) !important;
+  box-shadow: 0 14px 32px rgba(79, 70, 229, 0.22) !important;
+  border: 1px solid rgba(165, 180, 252, 0.55);
+}
+
+.basemap-switch-wrap {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.basemap-btn.active {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.studio-side {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(165, 180, 252, 0.45);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+.studio-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: rgba(224, 231, 255, 0.62);
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.studio-tab {
+  border: none;
+  background: transparent;
+  padding: 9px 10px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.studio-tab.active {
+  background: #ffffff;
+  color: #4338ca;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.16);
+}
+
+.select-full {
+  width: 100%;
+}
+
+.transit-picker-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.transit-details-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.transit-venue-head {
+  background: rgba(238, 242, 255, 0.78);
+  border: 1px solid rgba(165, 180, 252, 0.5);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.transit-venue-head h4 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+
+.transit-venue-addr {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.transit-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.transit-item {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(196, 181, 253, 0.42);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+.transit-item strong {
+  color: #4338ca;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.transit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Route Planner */
+.planner-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.planner-select-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: end;
+}
+
+.planner-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.swap-btn {
+  border: 1px solid rgba(165, 180, 252, 0.7);
+  background: rgba(255, 255, 255, 0.9);
+  color: #4338ca;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.swap-btn:hover {
+  background: #eef2ff;
+}
+
+.planner-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.planner-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.route-plan-result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.route-verdict-box {
+  background: linear-gradient(135deg, rgba(224, 231, 255, 0.85), rgba(243, 232, 255, 0.85));
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+}
+
+.route-verdict-box h4 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: #3730a3;
+}
+
+.route-warning {
+  background: rgba(254, 243, 199, 0.82);
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  color: #92400e;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+
+.route-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.route-metric-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(165, 180, 252, 0.45);
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.route-metric-card span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.route-metric-card strong {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: #4338ca;
+}
+
+.itinerary-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.itinerary-step {
+  display: grid;
+  grid-template-columns: 94px 1fr;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  border-left: 3.5px solid #818cf8;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.82rem;
+}
+
+.itinerary-time {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #5b21b6;
+  font-size: 0.78rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+  .expo-map {
+    min-height: 360px;
+  }
+  .studio-side {
+    max-height: none;
+  }
+  .expo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .expo-grid.timeline-view .expo-card {
+    grid-template-columns: 1fr;
+  }
+  .expo-grid.timeline-view .expo-card-footer {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-card {
+    padding: 22px 18px;
+  }
+  .map-studio {
+    padding: 18px 14px;
+  }
+  .planner-select-grid {
+    grid-template-columns: 1fr;
+  }
+  .route-metrics {
+    grid-template-columns: 1fr;
+  }
+  .itinerary-step {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .expo-grid {
+    grid-template-columns: 1fr;
+  }
+  .sync-grid,
+  .sources-list,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .live-search-form {
+    flex-direction: column;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Dreamy Aurora Backdrop -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="sparkle-grid"></div>
+  </div>
+
+  <!-- Top Navigation & Auto-Sync Status -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" id="brandHome">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" fill="url(#sparkGrad)"/>
+            <circle cx="19" cy="5" r="1.5" fill="#A5B4FC"/>
+            <circle cx="5" cy="18" r="1.2" fill="#7DD3FC"/>
+            <defs>
+              <linearGradient id="sparkGrad" x1="3" y1="2" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#60A5FA"/>
+                <stop offset="0.55" stop-color="#818CF8"/>
+                <stop offset="1" stop-color="#C084FC"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">MedCare Expo Radar</span>
+          <span class="brand-sub">僅展覽資訊・互動地圖與一日雙展規劃</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn pill-btn-primary" id="jumpToMapPlannerBtn" title="跳至互動地圖與一日雙展最佳路程規劃">
+          <span>🗺️ 地圖 & 一日雙展路線</span>
+        </button>
+        <button type="button" class="pill-btn pill-btn-soft" id="openLiveSearchBtn" title="即時連網自搜尋全球最新展覽情報">
+          <span>✨ 線上自搜尋展覽</span>
+        </button>
+        <button type="button" class="pill-btn pill-btn-glass" id="openAutoSyncBtn" title="檢視每 3 天自動抓取排程與來源">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="syncStatusShort">每 3 天自動更新</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Section -->
+    <section class="hero-card glass-panel">
+      <div class="hero-badge-row">
+        <span class="dream-tag">📅 僅收錄國內外展覽公告（無雜訊新聞）</span>
+        <span class="dream-tag dream-tag-accent" id="lastUpdatedBadge">上次自動抓取：讀取中...</span>
+        <span class="dream-tag dream-tag-sky" id="nextSyncBadge">下次排程：計算中...</span>
+      </div>
+
+      <h1 class="hero-title">
+        全球<span class="gradient-text">輔具・長照・遠距與智慧醫療</span>展覽公告
+      </h1>
+      <p class="hero-desc">
+        專注彙整台灣與國際指標性醫療照護展覽檔期、展館地圖與交通抵達指南。系統<strong>每 3 天自動抓取更新</strong>，支援即時關鍵字自搜尋、多維篩選，並可智慧規劃「一日雙展最佳路程」。
+      </p>
+
+      <!-- Instant Search Bar -->
+      <div class="search-box-wrap">
+        <div class="search-input-shell">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="輸入關鍵字即時搜尋展覽名稱、城市、國家、展館、主題（例：ATLife、南港展覽館、高雄、日本、杜塞道夫、AI...）"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="清除搜尋">✕</button>
+          <button type="button" id="triggerWebSearchBtn" class="inline-discover-btn" title="若站內找不到，點此直接連網探索最新展覽">
+            線上探索
+          </button>
+        </div>
+
+        <div class="quick-keywords" aria-label="熱門搜尋關鍵字">
+          <span class="quick-label">熱門快搜：</span>
+          <button type="button" class="quick-chip" data-kw="南港展覽館">南港展覽館</button>
+          <button type="button" class="quick-chip" data-kw="ATLife">ATLife</button>
+          <button type="button" class="quick-chip" data-kw="高雄">高雄展覽館</button>
+          <button type="button" class="quick-chip" data-kw="日本">日本</button>
+          <button type="button" class="quick-chip" data-kw="德國">德國</button>
+          <button type="button" class="quick-chip" data-kw="AI">AI 智慧</button>
+          <button type="button" class="quick-chip" data-kw="遠距">遠距診療</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary -->
+      <div class="stats-strip" id="statsStrip">
+        <div class="stat-pill">
+          <span class="stat-num" id="statTotal">0</span>
+          <span class="stat-label">符合展覽總數</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="statDomestic">0</span>
+          <span class="stat-label">🇹🇼 國內展覽</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="statIntl">0</span>
+          <span class="stat-label">🌏 國外展覽</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="statUpcoming90">0</span>
+          <span class="stat-label">⏳ 90 天內開展</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-dimensional Filter Bar -->
+    <section class="filter-panel glass-panel" aria-label="展覽篩選工具列">
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-title">主題領域（可多選）</span>
+          <div class="chip-group" id="categoryFilters">
+            <button type="button" class="filter-chip active" data-cat="all">
+              ✨ 全部領域 <span class="chip-count" data-count="all">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-cat="輔具">
+              🦾 輔具 <span class="chip-count" data-count="輔具">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-cat="長照">
+              🏡 長照 <span class="chip-count" data-count="長照">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-cat="遠距醫療">
+              📡 遠距醫療 <span class="chip-count" data-count="遠距醫療">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-cat="智慧醫療">
+              🧠 智慧醫療 <span class="chip-count" data-count="智慧醫療">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-title">展覽地區</span>
+          <div class="chip-group" id="regionFilters">
+            <button type="button" class="filter-chip active" data-region="all">🌐 全部地區</button>
+            <button type="button" class="filter-chip" data-region="國內">🇹🇼 國內（台灣）</button>
+            <button type="button" class="filter-chip" data-region="國外">🌏 國外（國際）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row filter-row-secondary">
+        <div class="filter-inline-controls">
+          <label class="select-wrap">
+            <span>開展時間：</span>
+            <select id="timeFilter" class="dream-select">
+              <option value="upcoming">即將開展／展出中</option>
+              <option value="all">全部檔期（含已結束）</option>
+              <option value="90days">未來 90 天內</option>
+              <option value="180days">未來半年內</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span>月份篩選：</span>
+            <select id="monthFilter" class="dream-select">
+              <option value="all">全部月份</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span>排序方式：</span>
+            <select id="sortOrder" class="dream-select">
+              <option value="date-asc">開展日期（由近到遠）</option>
+              <option value="date-desc">開展日期（由遠到近）</option>
+              <option value="domestic-first">國內展覽優先</option>
+              <option value="updated-desc">最新抓取優先</option>
+            </select>
+          </label>
+
+          <button type="button" class="filter-chip bookmark-filter-btn" id="bookmarkOnlyBtn">
+            ⭐ 已收藏 (<span id="bookmarkCount">0</span>)
+          </button>
+        </div>
+
+        <div class="view-controls">
+          <div class="view-toggle" role="group" aria-label="切換檢視模式">
+            <button type="button" class="view-btn active" data-view="grid" title="卡片檢視">卡片</button>
+            <button type="button" class="view-btn" data-view="timeline" title="時程清單檢視">時程表</button>
+          </div>
+          <button type="button" class="reset-btn" id="resetFiltersBtn">重設篩選</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Map & One-Day Two-Exhibition Route Studio -->
+    <section class="map-studio glass-panel" id="mapRouteStudio" aria-label="互動地圖與一日雙展最佳路程規劃">
+      <div class="studio-header">
+        <div>
+          <span class="dream-tag dream-tag-sky">🗺️ 動態展館地圖 ・ 交通抵達指南 ・ 一日雙展最佳路程</span>
+          <h2 class="studio-title">互動展場地圖與一日雙展路程規劃</h2>
+        </div>
+        <div class="map-zoom-presets" role="group" aria-label="地圖區域快速聚焦">
+          <button type="button" class="quick-chip map-region-btn" data-zoom="taiwan">🇹🇼 台灣展館</button>
+          <button type="button" class="quick-chip map-region-btn" data-zoom="japan">🇯🇵 日本展館</button>
+          <button type="button" class="quick-chip map-region-btn" data-zoom="europe">🇪🇺 歐洲展館</button>
+          <button type="button" class="quick-chip map-region-btn" data-zoom="world">🌐 全球總覽</button>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <!-- Interactive Leaflet Map -->
+        <div class="map-canvas-wrap">
+          <div id="expoMap" class="expo-map" aria-label="展覽地點互動地圖"></div>
+          <div id="mapFallback" class="map-fallback hidden">
+            <div class="empty-orb">🗺️</div>
+            <p>目前處於離線或地圖圖磚受限環境，下方仍可完整檢視交通抵達方式與計算一日雙展最佳動線。</p>
+          </div>
+          <div class="map-legend">
+            <span><i class="legend-dot dot-domestic"></i> 國內展覽</span>
+            <span><i class="legend-dot dot-intl"></i> 國外展覽</span>
+            <span><i class="legend-line"></i> 雙展最佳動線</span>
+            <span class="basemap-switch-wrap">
+              圖資：
+              <button type="button" class="quick-chip basemap-btn active" data-basemap="openfreemap">✨ 全球地圖</button>
+              <button type="button" class="quick-chip basemap-btn" data-basemap="nlsc">🇹🇼 台灣國土測繪</button>
+              <button type="button" class="quick-chip basemap-btn" data-basemap="osmfr">🌍 街道圖</button>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Tabs: Arrival Guide & Two-Expo Route Planner -->
+        <div class="studio-side">
+          <div class="studio-tabs" role="tablist">
+            <button type="button" class="studio-tab active" data-tab="transit" role="tab" aria-selected="true">
+              🚇 如何抵達展場
+            </button>
+            <button type="button" class="studio-tab" data-tab="planner" role="tab" aria-selected="false">
+              🧭 一日雙展最佳路程
+            </button>
+          </div>
+
+          <!-- Tab 1: Arrival & Transit Guide -->
+          <div id="tabTransit" class="studio-tab-panel">
+            <div class="transit-picker-row">
+              <label for="transitExpoSelect" class="filter-title">選擇要查詢抵達方式的展覽：</label>
+              <select id="transitExpoSelect" class="dream-select select-full"></select>
+            </div>
+            <div id="transitDetailsBox" class="transit-details-box"></div>
+          </div>
+
+          <!-- Tab 2: One-Day Two-Expo Optimal Route Planner -->
+          <div id="tabPlanner" class="studio-tab-panel hidden">
+            <div class="planner-controls">
+              <div class="planner-select-grid">
+                <label class="planner-field">
+                  <span>展場 A</span>
+                  <select id="routeExpoA" class="dream-select select-full"></select>
+                </label>
+                <button type="button" class="swap-btn" id="swapRouteBtn" title="對調展場 A / B">⇄</button>
+                <label class="planner-field">
+                  <span>展場 B</span>
+                  <select id="routeExpoB" class="dream-select select-full"></select>
+                </label>
+              </div>
+
+              <div class="planner-action-bar">
+                <button type="button" class="pill-btn pill-btn-primary" id="autoBestPairBtn">
+                  ✨ 自動推薦最佳一日雙展
+                </button>
+                <button type="button" class="pill-btn pill-btn-soft" id="clearRouteBtn">
+                  清除地圖路線
+                </button>
+              </div>
+
+              <div class="planner-presets">
+                <span class="quick-label">推薦雙展情境：</span>
+                <button type="button" class="quick-chip route-preset" data-a="atlife-taiwan-2027" data-b="taispo-2027">
+                  🔥 5月南港同日雙展（ATLife＋TaiSPO）
+                </button>
+                <button type="button" class="quick-chip route-preset" data-a="smart-city-health-taipei-2027" data-b="cares-expo-taipei-2027">
+                  台北南港雙館預演
+                </button>
+                <button type="button" class="quick-chip route-preset" data-a="taiwan-healthcare-expo-2027" data-b="happy-aging-kaohsiung-2027">
+                  北高高鐵一日預演
+                </button>
+              </div>
+            </div>
+
+            <div id="routePlanResult" class="route-plan-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Header -->
+    <div class="results-toolbar">
+      <p class="results-summary" id="resultsSummary">正在載入展覽資訊...</p>
+    </div>
+
+    <!-- Exhibition Cards / Timeline Container -->
+    <section id="expoContainer" class="expo-grid" aria-live="polite"></section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="empty-state glass-panel hidden">
+      <div class="empty-orb" aria-hidden="true">🔮</div>
+      <h3>目前條件下沒有符合的展覽公告</h3>
+      <p>您可以調整篩選條件，或使用「線上自搜尋展覽」直接連網搜尋全球最新展會情報。</p>
+      <div class="empty-actions">
+        <button type="button" class="pill-btn pill-btn-primary" id="emptyResetBtn">顯示所有展覽</button>
+        <button type="button" class="pill-btn pill-btn-soft" id="emptyLiveSearchBtn">✨ 用「線上自搜尋」找找看</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MedCare Expo Radar</strong> — 僅收錄國內外輔具、長照、遠距醫療與智慧醫療展覽公告
+      </div>
+      <div class="footer-meta">
+        <span>自動化排程：每 3 天抓取一次（GitHub Actions / 本機排程）</span>
+        <span>・</span>
+        <button type="button" class="text-link-btn" id="footerAutoSyncLink">查看自動更新設定</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Exhibition Detail -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card glass-panel">
+      <button type="button" class="modal-close" id="closeDetailModal" aria-label="關閉視窗">✕</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Live Self-Search (線上自搜尋展覽) -->
+  <div class="modal-backdrop hidden" id="liveSearchModal" role="dialog" aria-modal="true" aria-labelledby="liveSearchTitle">
+    <div class="modal-card modal-card-wide glass-panel">
+      <button type="button" class="modal-close" id="closeLiveSearchModal" aria-label="關閉視窗">✕</button>
+      <div class="modal-head">
+        <span class="dream-tag dream-tag-accent">✨ 即時連網自搜尋引擎</span>
+        <h2 id="liveSearchTitle">線上自搜尋最新醫療／照護／輔具展覽</h2>
+        <p class="modal-subtitle">
+          直接輸入想找的展覽關鍵字，系統會即時查詢公開展會與新聞 RSS，並自動過濾保留「展覽／博覽會／展會」相關公告。
+        </p>
+      </div>
+
+      <form id="liveSearchForm" class="live-search-form">
+        <input
+          type="text"
+          id="liveSearchInput"
+          class="live-search-input"
+          placeholder="例如：輔具 展覽 2027、telemedicine expo 2027、日本 長照 展"
+          required
+        />
+        <button type="submit" class="pill-btn pill-btn-primary" id="liveSearchSubmit">開始搜尋</button>
+      </form>
+
+      <div class="live-presets">
+        <span>快速探索：</span>
+        <button type="button" class="quick-chip live-preset" data-q="輔具 長照 展覽">輔具長照展</button>
+        <button type="button" class="quick-chip live-preset" data-q="智慧醫療 遠距醫療 展覽">智慧/遠距醫療展</button>
+        <button type="button" class="quick-chip live-preset" data-q="assistive technology rehabilitation expo 2027">國際輔具展</button>
+        <button type="button" class="quick-chip live-preset" data-q="telehealth digital health conference exhibition 2027">國際遠距醫療展</button>
+      </div>
+
+      <div id="liveSearchStatus" class="live-status">請輸入關鍵字或點擊上方快速探索標籤開始搜尋。</div>
+      <div id="liveSearchResults" class="live-results-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal 3: 3-Day Auto-Update Pipeline Info -->
+  <div class="modal-backdrop hidden" id="autoSyncModal" role="dialog" aria-modal="true" aria-labelledby="autoSyncTitle">
+    <div class="modal-card modal-card-wide glass-panel">
+      <button type="button" class="modal-close" id="closeAutoSyncModal" aria-label="關閉視窗">✕</button>
+      <div class="modal-head">
+        <span class="dream-tag dream-tag-sky">🤖 全自動 3 日更新排程</span>
+        <h2 id="autoSyncTitle">每 3 天自動抓取更新機制</h2>
+        <p class="modal-subtitle">
+          無需任何手動編輯，後端排程腳本會定期抓取國內外展覽來源、過濾非展覽文章、自動分類四大學科並同步更新網站資料。
+        </p>
+      </div>
+
+      <div class="sync-grid">
+        <div class="sync-box">
+          <h4>⏱️ 排程狀態摘要</h4>
+          <ul class="sync-kv" id="syncKvList"></ul>
+        </div>
+        <div class="sync-box">
+          <h4>🛡️ 展覽純淨過濾規則</h4>
+          <p class="sync-note">
+            抓取腳本會自動比對「展覽、博覽會、Expo、Trade Fair、Exhibition、Show」等展會特徵詞，同時排除一般醫療新聞、股價報導與業配文章，確保網站<strong>僅呈現展覽資訊</strong>。
+          </p>
+        </div>
+      </div>
+
+      <div class="sync-box">
+        <h4>📡 追蹤資料來源（共 <span id="sourceCountLabel">0</span> 組）</h4>
+        <div id="sourcesList" class="sources-list"></div>
+      </div>
+
+      <div class="sync-box">
+        <h4>🚀 零手動全自動部署方式（2 種任選）</h4>
+        <div class="deploy-steps">
+          <div>
+            <strong>方式 A｜GitHub Pages + GitHub Actions（推薦・全雲端免費）</strong>
+            <p>將本專案上傳至 GitHub 並啟用 GitHub Pages，內建的 <code>.github/workflows/auto-fetch.yml</code> 會依 <code>cron: '0 0 */3 * *'</code> 每 3 天自動抓取並更新網站。</p>
+          </div>
+          <div>
+            <strong>方式 B｜Windows 本機每 3 天自動排程</strong>
+            <p>於專案目錄以 PowerShell 執行 <code>.\scripts\update_local.ps1</code> 可立即抓取更新；執行 <code>.\scripts\register_windows_task.ps1</code> 可建立每 3 天自動執行的 Windows 排程。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local fallback data bundle (enables opening index.html directly via file://) -->
+  <script>
+// Auto-generated fallback bundle for local file:// viewing & offline support.
+// Do not edit manually; updated automatically every 3 days by scripts/fetch_exhibitions.py or scripts/update_local.ps1.
+window.__EXHIBITIONS_DATA__ = {
+  "meta": {
+    "siteTitle": "MedCare Expo Radar｜智慧醫療與長照輔具展覽雷達",
+    "lastUpdated": "2026-12-13T22:30:00+08:00",
+    "intervalDays": 3,
+    "nextScheduledUpdate": "2026-12-16T08:00:00+08:00",
+    "autoUpdateEngine": "GitHub Actions (cron: 0 0 */3 * *) + Local PowerShell / Python Scraper",
+    "sources": [
+      {
+        "name": "臺灣輔具暨長期照護大展 ATLife / 台灣醫療科技展官方資訊",
+        "region": "國內",
+        "type": "Official / RSS",
+        "status": "active"
+      },
+      {
+        "name": "外貿協會 Medical Taiwan / TaiSPO / BIO Asia-Taiwan",
+        "region": "國內",
+        "type": "Official / RSS",
+        "status": "active"
+      },
+      {
+        "name": "台北國際照顧博覽會 Cares Expo / 智慧城市展 / 高雄樂無齡博覽會",
+        "region": "國內",
+        "type": "Official / RSS",
+        "status": "active"
+      },
+      {
+        "name": "Google News RSS（輔具・長照・遠距醫療・智慧醫療展覽專題）",
+        "region": "國內外",
+        "type": "RSS Search",
+        "status": "active"
+      },
+      {
+        "name": "MEDICA / REHACARE / HIMSS / WHX / CareTEX 國際展會追蹤",
+        "region": "國外",
+        "type": "Global Feed",
+        "status": "active"
+      }
+    ],
+    "lastFetchStats": {
+      "fetchedCount": 19,
+      "newAdded": 19,
+      "filteredOutNonExpo": 28
+    }
+  },
+  "exhibitions": [
+    {
+      "id": "whx-dubai-2027",
+      "title": "WHX Dubai 2027 世界健康博覽會（原 Arab Health）",
+      "titleEn": "World Health Expo Dubai 2027 (Formerly Arab Health)",
+      "region": "國外",
+      "country": "阿聯",
+      "city": "杜拜",
+      "venue": "Dubai Exhibition Centre (Expo City) & DWTC",
+      "address": "Sheikh Zayed Rd, Trade Centre 2, Dubai, UAE",
+      "lat": 25.2255,
+      "lng": 55.2886,
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-28",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 4.0,
+      "openingHours": "10:00 - 18:00 (GST)",
+      "categories": ["智慧醫療", "遠距醫療", "輔具"],
+      "organizer": "Informa Markets",
+      "highlights": "由擁有 50 年歷史的 Arab Health 全面升級更名為 WHX Dubai，為中東及全球規模最大的醫療盛會之一，涵蓋 AI 智慧醫療、遠距醫療平台、醫療器材與復健照護設備。",
+      "tags": ["AI醫療", "遠距診療", "數位健康", "復健設備", "中東最大展"],
+      "transit": {
+        "metro": "杜拜地鐵紅線（Red Line）至「World Trade Centre Station」出站即達 DWTC；或至「Expo 2020 Station」抵達 Expo City 展區。",
+        "rail": "兩大展區之間可搭乘杜拜地鐵紅線直達串聯（約 35 分鐘）。",
+        "airport": "由杜拜國際機場（DXB）搭地鐵紅線約 20 分鐘直達 World Trade Centre 站。",
+        "driving": "沿 Sheikh Zayed Road（E11）前往 Trade Centre 交流道，館區設有多層立體停車場。"
+      },
+      "url": "https://www.worldhealthexpo.com/",
+      "source": "WHX Official / 國際醫療展會追蹤",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "caretex-nagoya-2027",
+      "title": "2027 日本名古屋照護科技與高齡福祉展（CareTEX 名古屋）",
+      "titleEn": "CareTEX Nagoya 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "名古屋",
+      "venue": "Port Messe Nagoya（名古屋市國際展示場）",
+      "address": "2-2 Kinjofuto, Minato-ku, Nagoya, Aichi 455-0848, Japan",
+      "lat": 35.0487,
+      "lng": 136.8469,
+      "startDate": "2027-02-03",
+      "endDate": "2027-02-04",
+      "openTime": "09:30",
+      "closeTime": "17:00",
+      "recommendedHours": 3.0,
+      "openingHours": "09:30 - 17:00 (JST)",
+      "categories": ["長照", "輔具"],
+      "organizer": "Boutiques, Inc.",
+      "highlights": "日本中部地區規模最大的 B2B 長照產業專業展，展出介護機器人、離床感測系統、高齡移動輔具、沐浴輔具與長照機構管理數位化方案。",
+      "tags": ["日本長照", "介護機器人", "照護輔具", "高齡福祉"],
+      "transit": {
+        "metro": "名古屋臨海高速鐵道青波線（Aonami Line）至終點「金城埠頭站（Kinjofuto）」步行約 5 分鐘。",
+        "rail": "從 JR「名古屋站」轉乘青波線約 24 分鐘直達金城埠頭站。",
+        "airport": "從中部國際機場（NGO）搭名鐵機場線至金山或名古屋站，轉青波線約 65 分鐘。",
+        "driving": "伊勢灣岸自動車道「名港中央 IC」下交流道約 3 分鐘即達金城埠頭停車場。"
+      },
+      "url": "https://nagoya.caretex.jp/",
+      "source": "CareTEX Japan / 10times",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "smart-city-health-taipei-2027",
+      "title": "2027 智慧城市展｜AI 賦能・大健康城市特展",
+      "titleEn": "Smart City Summit & Expo 2027 - AI-Enabled Healthy City",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館二館（TaiNEX 2）",
+      "address": "台北市南港區經貿二路 2 號",
+      "lat": 25.0545,
+      "lng": 121.6181,
+      "startDate": "2027-03-16",
+      "endDate": "2027-03-19",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.0,
+      "openingHours": "10:00 - 18:00（末日至 17:00）",
+      "categories": ["智慧醫療", "遠距醫療"],
+      "organizer": "台北市電腦商業同業公會",
+      "highlights": "聚焦「AI-Enabled Healthy City」，將醫療場域從醫院延伸至居家與社區，展示智慧穿戴、非侵入式生理感測、AI 疾病風險預測與在宅遠距照護系統。",
+      "tags": ["智慧穿戴", "在宅醫療", "AI健康預測", "遠距生理監測"],
+      "transit": {
+        "metro": "捷運板南線（藍線）或文湖線（棕線）至「南港展覽館站」1 號出口，經地下連通道直達二館。",
+        "rail": "高鐵或台鐵至「南港站」下車，轉乘捷運板南線 1 站即達（或沿市民大道步行約 12 分鐘）。",
+        "airport": "桃園機場捷運至台北車站轉板南線約 65 分鐘；松山機場搭文湖線直達約 20 分鐘。",
+        "driving": "國道 1 號汐止／東湖交流道或國道 3 號南港交流道接環東大道下經貿二路，地下備有付費停車場。"
+      },
+      "url": "https://smartcity.org.tw/",
+      "source": "Smart City Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "care-show-japan-2027",
+      "title": "Care Show Japan 2027 日本東京高齡照顧與健康產業綜合展",
+      "titleEn": "Care Show Japan 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "東京",
+      "venue": "Tokyo Big Sight（東京國際展示場）",
+      "address": "3-11-1 Ariake, Koto-ku, Tokyo 135-0063, Japan",
+      "lat": 35.6298,
+      "lng": 139.7942,
+      "startDate": "2027-03-17",
+      "endDate": "2027-03-19",
+      "openTime": "10:00",
+      "closeTime": "17:00",
+      "recommendedHours": 3.5,
+      "openingHours": "10:00 - 17:00 (JST)",
+      "categories": ["長照", "智慧醫療", "遠距醫療"],
+      "organizer": "Informa Markets Japan",
+      "highlights": "針對超高齡社會打造的指標性跨領域盛會，整合 CareTech 照護科技、IoT 遠距巡房與睡眠監測、復健預防醫學及高齡健康管理解決方案。",
+      "tags": ["CareTech", "超高齡社會", "IoT監測", "東京展覽"],
+      "transit": {
+        "metro": "臨海線（Rinkai Line）至「國際展示場站」步行 7 分鐘；或百合海鷗號（Yurikamome）至「東京 Big Sight 站」步行 3 分鐘。",
+        "rail": "從 JR「東京站」搭山手線至新橋站轉百合海鷗號約 32 分鐘。",
+        "airport": "羽田機場搭利木津巴士約 25 分鐘直達；成田機場搭利木津巴士約 65 分鐘直達。",
+        "driving": "首都高速灣岸線「臨海副都心」或「有明」出口約 5 分鐘。"
+      },
+      "url": "https://www.care-show.com/",
+      "source": "Informa Markets / Care Show Japan",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "himss-global-2027",
+      "title": "HIMSS 2027 全球健康資訊與數位醫療展覽會",
+      "titleEn": "HIMSS 2027 Global Health Conference & Exhibition",
+      "region": "國外",
+      "country": "美國",
+      "city": "芝加哥",
+      "venue": "McCormick Place, Chicago, IL",
+      "address": "2301 S King Dr, Chicago, IL 60616, USA",
+      "lat": 41.8512,
+      "lng": -87.6169,
+      "startDate": "2027-04-05",
+      "endDate": "2027-04-08",
+      "openTime": "08:30",
+      "closeTime": "18:00",
+      "recommendedHours": 4.0,
+      "openingHours": "08:30 - 18:00 (CDT)",
+      "categories": ["智慧醫療", "遠距醫療"],
+      "organizer": "HIMSS",
+      "highlights": "全球最具影響力的智慧醫療與健康資訊技術盛會，聚焦醫療 AI 臨床決策、FHIR 資料互通、遠距醫療生態系、虛擬照護病房與醫療資安。",
+      "tags": ["數位醫療", "遠距照護", "醫療AI", "HIS系統", "美國展"],
+      "transit": {
+        "metro": "CTA 綠線（Green Line）至「Cermak-McCormick Place Station」步行約 8 分鐘；亦可搭大會官方接駁巴士。",
+        "rail": "Metra Electric District 通勤鐵路直達「McCormick Place Station」室內連通道。",
+        "airport": "從歐海爾機場（ORD）搭 CTA 藍線至市區轉乘約 55 分鐘；中途機場（MDW）搭橘線轉公車約 35 分鐘。",
+        "driving": "沿 Lake Shore Drive（US-41）或 I-55 接 McCormick Place Lot A / C 停車場。"
+      },
+      "url": "https://www.himssconference.com/",
+      "source": "HIMSS Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "atlife-taiwan-2027",
+      "title": "2027 臺灣輔具暨長期照護大展（ATLife）",
+      "titleEn": "Assistive Technology for Life 2027 (ATLife)",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館 1樓（TaiNEX 1）",
+      "address": "台北市南港區經貿二路 1 號 1 樓",
+      "lat": 25.0566,
+      "lng": 121.6177,
+      "startDate": "2027-05-13",
+      "endDate": "2027-05-16",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.5,
+      "openingHours": "10:00 - 18:00（末日至 17:00）",
+      "categories": ["輔具", "長照", "智慧醫療"],
+      "organizer": "展昭國際企業 / 國立陽明交通大學 ICF 暨輔助科技研究中心",
+      "highlights": "臺灣規模最大、全球前五大的輔具暨長照專業展！2027 年擴大規劃「智慧科技輔具與 AI 應用」、「銀髮長照園區」與「政府長照 3.0 形象館」，涵蓋行動輔具、外骨骼、智慧居家照護。",
+      "tags": ["ATLife", "長照3.0", "智慧輔具", "科技租賃", "南港展覽館"],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站步行 2 分鐘即達一館大門。",
+        "rail": "高鐵／台鐵至「南港站」轉捷運板南線 1 站至南港展覽館站（全館無障礙電梯友善）。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘；桃園機場搭機捷轉板南線約 65 分鐘。",
+        "driving": "經貿一路／經貿二路入口進入南港展覽館一館地下停車場（設有身心障礙專用車位與復康巴士上下客區）。"
+      },
+      "url": "https://www.chanchao.com.tw/ATLife/",
+      "source": "展昭國際 / ATLife 官方公告",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "taispo-2027",
+      "title": "2027 台灣國際運動及健身展（TaiSPO｜含樂齡運動與復健促進區）",
+      "titleEn": "TaiSPO 2027 - Sports, Fitness & Active Aging",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館二館（TaiNEX 2）",
+      "address": "台北市南港區經貿二路 2 號",
+      "lat": 25.0545,
+      "lng": 121.6181,
+      "startDate": "2027-05-13",
+      "endDate": "2027-05-15",
+      "openTime": "09:30",
+      "closeTime": "18:00",
+      "recommendedHours": 2.5,
+      "openingHours": "09:30 - 18:00（末日至 16:00）",
+      "categories": ["輔具", "智慧醫療"],
+      "organizer": "中華民國對外貿易發展協會（TAITRA）",
+      "highlights": "與 ATLife 輔具長照展同檔期舉辦！涵蓋高齡預防肌少症訓練器材、智慧穿戴體適能監測、水療復健與運動健康管理系統，最適合與南港一館 ATLife 規劃成「一日雙展」。",
+      "tags": ["樂齡運動", "復健健身", "智慧穿戴", "與ATLife同期"],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站，依指標步行地下連通道 3 分鐘至二館。",
+        "rail": "高鐵／台鐵「南港站」轉捷運板南線 1 站即達；若從一館 ATLife 步行前往二館僅需約 4 分鐘。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘。",
+        "driving": "南港展覽館二館地下停車場入口位於經貿二路，或與一館共用停車場步行前往。"
+      },
+      "url": "https://www.taispo.com.tw/",
+      "source": "TAITRA 外貿協會",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "caretex-sendai-2027",
+      "title": "2027 日本仙台照護產業展（CareTEX 仙台）",
+      "titleEn": "CareTEX Sendai 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "仙台",
+      "venue": "Yume Messe Miyagi（夢メッセみやぎ）",
+      "address": "3-1-7 Minato, Miyagino-ku, Sendai, Miyagi 983-0001, Japan",
+      "lat": 38.2738,
+      "lng": 141.0033,
+      "startDate": "2027-05-26",
+      "endDate": "2027-05-27",
+      "openTime": "09:30",
+      "closeTime": "17:00",
+      "recommendedHours": 2.5,
+      "openingHours": "09:30 - 17:00 (JST)",
+      "categories": ["長照", "輔具"],
+      "organizer": "Boutiques, Inc.",
+      "highlights": "日本東北地區規模最大的照護與福祉專業展，集中展示高齡者福祉用具、復健訓練設備、防跌感測與長照機構人力減負系統。",
+      "tags": ["日本東北", "長照系統", "福祉用具", "防跌感測"],
+      "transit": {
+        "metro": "JR 仙石線至「中野榮站（Nakanosakae）」出站步行約 15 分鐘或轉乘計程車／接駁車 5 分鐘。",
+        "rail": "從 JR「仙台站」搭仙石線往石卷方向約 18 分鐘。",
+        "airport": "仙台機場搭仙台機場鐵道至仙台站轉仙石線約 45 分鐘。",
+        "driving": "仙台東部道路「仙台港北 IC」下交流道約 5 分鐘。"
+      },
+      "url": "https://sendai.caretex.jp/",
+      "source": "CareTEX Japan / 10times",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "digital-health-world-congress-2027",
+      "title": "2027 英國倫敦數位健康與遠距醫療世界大會暨展覽",
+      "titleEn": "Digital Health World Congress 2027",
+      "region": "國外",
+      "country": "英國",
+      "city": "倫敦",
+      "venue": "London Exhibition & Conference Venue (Docklands / ExCeL Zone)",
+      "address": "One Western Gateway, Royal Victoria Dock, London E16 1XL, UK",
+      "lat": 51.5085,
+      "lng": 0.0298,
+      "startDate": "2027-05-27",
+      "endDate": "2027-05-28",
+      "openTime": "09:00",
+      "closeTime": "17:30",
+      "recommendedHours": 3.0,
+      "openingHours": "09:00 - 17:30 (BST)",
+      "categories": ["遠距醫療", "智慧醫療"],
+      "organizer": "Digital Health World Congress",
+      "highlights": "匯集歐洲遠距醫療（Telemedicine）、行動醫療（mHealth）、AI 臨床分流與居家慢性病遠端監測新創與醫院採購代表。",
+      "tags": ["Telemedicine", "mHealth", "居家監測", "英國倫敦"],
+      "transit": {
+        "metro": "倫敦伊麗莎白線（Elizabeth Line）或 DLR 輕軌至「Custom House Station」直通展館。",
+        "rail": "倫敦市中心 Liverpool Street / Paddington 搭伊麗莎白線約 15–22 分鐘直達。",
+        "airport": "倫敦城市機場（LCY）搭 DLR 約 10 分鐘；希斯洛機場（LHR）搭伊麗莎白線直達約 45 分鐘。",
+        "driving": "經 A13 幹道轉 Royal Docks 出口，館區附設地下停車空間。"
+      },
+      "url": "https://digitalhealthworldcongress.com/",
+      "source": "國際數位醫療展會追蹤",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "himss-europe-2027",
+      "title": "HIMSS Europe 2027 歐洲智慧醫療暨數位健康展",
+      "titleEn": "HIMSS European Health Conference & Exhibition 2027",
+      "region": "國外",
+      "country": "西班牙",
+      "city": "巴塞隆納",
+      "venue": "Fira Barcelona Gran Via",
+      "address": "Av. Joan Carles I, 64, 08908 L'Hospitalet de Llobregat, Barcelona, Spain",
+      "lat": 41.3545,
+      "lng": 2.1282,
+      "startDate": "2027-06-08",
+      "endDate": "2027-06-10",
+      "openTime": "09:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.5,
+      "openingHours": "09:00 - 18:00 (CEST)",
+      "categories": ["智慧醫療", "遠距醫療"],
+      "organizer": "HIMSS Europe",
+      "highlights": "歐洲指標性智慧醫療與遠距健康展覽，探討跨境醫療數據空間（EHDS）、AI 輔助診斷、智慧醫院與遠端病患照護（RPM）。",
+      "tags": ["RPM遠距監測", "智慧醫院", "歐洲醫療展", "AI診斷"],
+      "transit": {
+        "metro": "巴塞隆納地鐵 L9 Sud 線至「Fira」或「Europa | Fira」站步行 3 分鐘。",
+        "rail": "FGC 鐵路至「Europa | Fira Station」出站即達北入口。",
+        "airport": "從巴塞隆納機場（BCN）搭地鐵 L9 Sud 線僅約 15 分鐘直達 Fira 站。",
+        "driving": "沿 Gran Via de les Corts Catalanes（C-31）直達展館停車場。"
+      },
+      "url": "https://www.himsseuropeconference.eu/",
+      "source": "HIMSS Europe Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "medical-taiwan-2027",
+      "title": "2027 台灣國際醫療暨健康照護展（Medical Taiwan）",
+      "titleEn": "Medical Taiwan 2027",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館二館（依外貿協會 2027 正式公告為準）",
+      "address": "台北市南港區經貿二路 2 號",
+      "lat": 25.0545,
+      "lng": 121.6181,
+      "startDate": "2027-06-17",
+      "endDate": "2027-06-19",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.0,
+      "openingHours": "10:00 - 18:00（檔期依主辦單位公告動態更新）",
+      "categories": ["智慧醫療", "遠距醫療", "輔具", "長照"],
+      "organizer": "中華民國對外貿易發展協會（TAITRA）",
+      "highlights": "台灣連結全球醫材供應鏈的重要 B2B 展覽，涵蓋「智慧醫療」、「全齡照護」、「遠距醫療設備」與「醫材新創 M-novator」專區。（註：2027 確切檔期將隨官網公告每 3 天自動同步更新）",
+      "tags": ["外貿協會", "醫材供應鏈", "全齡照護", "遠距醫療設備", "M-novator"],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口經地下連通道直達二館。",
+        "rail": "高鐵／台鐵「南港站」轉乘板南線 1 站即達。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘；桃園機場搭機捷轉板南線約 65 分鐘。",
+        "driving": "經貿二路地下停車場可停放自小客車與無障礙車輛。"
+      },
+      "url": "https://www.medicaltaiwan.com.tw/",
+      "source": "TAITRA 外貿協會追蹤",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "caretex-fukuoka-2027",
+      "title": "2027 日本福岡照護產業展（CareTEX 福岡）",
+      "titleEn": "CareTEX Fukuoka 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "福岡",
+      "venue": "Marine Messe Fukuoka（マリンメッセ福岡）",
+      "address": "7-1 Okihamacho, Hakata-ku, Fukuoka 812-0031, Japan",
+      "lat": 33.6038,
+      "lng": 130.4041,
+      "startDate": "2027-07-14",
+      "endDate": "2027-07-15",
+      "openTime": "09:30",
+      "closeTime": "17:00",
+      "recommendedHours": 2.5,
+      "openingHours": "09:30 - 17:00 (JST)",
+      "categories": ["長照", "輔具"],
+      "organizer": "Boutiques, Inc.",
+      "highlights": "九州地區規模最大的長照與福祉機器展，集中展出護理支援機器人、無障礙居住改造、居家照護軟硬體與復健輔具。",
+      "tags": ["日本九州", "居家照護", "護理機器人", "無障礙設備"],
+      "transit": {
+        "metro": "福岡市地下鐵「吳服町站」或「中洲川端站」步行約 15 分鐘，或轉乘西鐵巴士 88／99 路至展場前。",
+        "rail": "從 JR「博多站」搭西鐵 BRT 快速公車約 12 分鐘直達 Marine Messe 前。",
+        "airport": "福岡機場搭地鐵至博多站（5 分鐘）再轉西鐵巴士約 15 分鐘即達。",
+        "driving": "福岡都市高速「築港」或「東濱」匝道下約 3 分鐘。"
+      },
+      "url": "https://fukuoka.caretex.jp/",
+      "source": "CareTEX Japan / 10times",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "bio-asia-taiwan-2027",
+      "title": "2027 亞洲生技大展（BIO Asia-Taiwan｜智慧醫療與精準健康）",
+      "titleEn": "BIO Asia-Taiwan 2027 Exhibition",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館 4樓（TaiNEX 1）",
+      "address": "台北市南港區經貿二路 1 號 4 樓",
+      "lat": 25.0566,
+      "lng": 121.6177,
+      "startDate": "2027-07-28",
+      "endDate": "2027-07-31",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.0,
+      "openingHours": "10:00 - 18:00（末日至 17:00）",
+      "categories": ["智慧醫療", "遠距醫療"],
+      "organizer": "台灣生物產業發展協會 / 展昭國際",
+      "highlights": "亞洲生技與數位醫療年度旗艦展，涵蓋 AI 智慧醫療、精準檢測、遠距健康照護與高齡再生醫療科技。",
+      "tags": ["亞洲生技展", "精準健康", "AI智慧醫療", "南港一館"],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站，搭手扶梯至 4 樓展廳。",
+        "rail": "高鐵／台鐵至「南港站」轉捷運板南線 1 站即達。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘。",
+        "driving": "經貿一路進入南港展覽館一館地下停車場。"
+      },
+      "url": "https://bioasiataiwan.com/",
+      "source": "BIO Asia-Taiwan Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "rehacare-2027",
+      "title": "REHACARE International 2027 德國杜塞道夫國際復健及輔具展",
+      "titleEn": "REHACARE International 2027",
+      "region": "國外",
+      "country": "德國",
+      "city": "杜塞道夫",
+      "venue": "Messe Düsseldorf",
+      "address": "Stockumer Kirchstraße 61, 40474 Düsseldorf, Germany",
+      "lat": 51.2611,
+      "lng": 6.7406,
+      "startDate": "2027-09-15",
+      "endDate": "2027-09-18",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 4.0,
+      "openingHours": "10:00 - 18:00（末日至 17:00 CEST）",
+      "categories": ["輔具", "長照"],
+      "organizer": "Messe Düsseldorf GmbH",
+      "highlights": "全球歷史最悠久、規模最大的復健科技與輔具專業展！涵蓋電動輪椅、神經復健外骨骼、無障礙出行、居家照護系統與數位輔助溝通（AAC）設備。",
+      "tags": ["全球最大輔具展", "德國杜塞道夫", "外骨骼", "復健科技", "AAC輔具"],
+      "transit": {
+        "metro": "杜塞道夫地鐵 U78 至「MERKUR SPIEL-ARENA / Messe Nord」或 U79 至「Messe Ost / Stockumer Kirchstr.」。",
+        "rail": "從杜塞道夫中央車站（Düsseldorf Hbf）搭 U78 約 16 分鐘直達展館北門。",
+        "airport": "杜塞道夫機場（DUS）搭公車 896 線約 10 分鐘直達展館入口，極為便利。",
+        "driving": "A44 高速公路「Messe / Arena」交流道直達 P1/P2 停車場。"
+      },
+      "url": "https://www.rehacare.com/",
+      "source": "REHACARE Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "cares-expo-taipei-2027",
+      "title": "2027 第八屆台北國際照顧博覽會（Cares Expo Taipei）",
+      "titleEn": "8th Cares Expo Taipei 2027",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館 4樓（TaiNEX 1）",
+      "address": "台北市南港區經貿二路 1 號 4 樓",
+      "lat": 25.0566,
+      "lng": 121.6177,
+      "startDate": "2027-09-30",
+      "endDate": "2027-10-02",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.5,
+      "openingHours": "10:00 - 18:00（10/02 展至 17:00）",
+      "categories": ["長照", "輔具", "智慧醫療", "遠距醫療"],
+      "organizer": "創新長照 AnkeCare",
+      "highlights": "台灣最具代表性的長照產業跨界盛會，涵蓋「長照產業」、「照顧科技 CareTech」、「居家與社區照顧」、「輔具復能」及「智慧健康照護」，串聯 B2B2C 完整照護生態圈。",
+      "tags": ["台北國際照顧博覽會", "CareTech", "居家照護", "在宅急症", "長照產業"],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站，搭電梯直上 4 樓展館。",
+        "rail": "高鐵／台鐵至「南港站」轉捷運板南線 1 站即達。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘；桃園機場搭機捷轉板南線約 65 分鐘。",
+        "driving": "國道 1 號／3 號接環東大道下經貿二路，館內設有地下停車場。"
+      },
+      "url": "https://www.caresexpo.com/",
+      "source": "Cares Expo Taipei 官方公告",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "happy-aging-kaohsiung-2027",
+      "title": "2027 樂無齡博覽會（高雄場｜高齡照護與樂齡生活展）",
+      "titleEn": "Happy Aging Expo Kaohsiung 2027",
+      "region": "國內",
+      "country": "台灣",
+      "city": "高雄",
+      "venue": "高雄展覽館 北館（KECC）",
+      "address": "高雄市前鎮區成功二路 39 號",
+      "lat": 22.6079,
+      "lng": 120.2997,
+      "startDate": "2027-11-05",
+      "endDate": "2027-11-07",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 2.5,
+      "openingHours": "10:00 - 18:00",
+      "categories": ["長照", "輔具"],
+      "organizer": "樂無齡博覽會籌備委員會",
+      "highlights": "南台灣指標性高齡友善與樂齡健康博覽會，聚焦長期照護服務、居家無障礙設備、銀髮輔具體驗與全齡預防醫學。",
+      "tags": ["高雄展覽館", "樂無齡", "南台灣長照", "銀髮輔具"],
+      "transit": {
+        "metro": "高雄輕軌（C8 高雄展覽館站）步行約 3 分鐘；或捷運紅線「三多商圈站（R8）」2 號出口步行約 10 分鐘。",
+        "rail": "高鐵「左營站」轉乘高雄捷運紅線至三多商圈站（約 16 分鐘），轉輕軌或步行即可抵達。",
+        "airport": "高雄小港機場（KHH）搭捷運紅線直達三多商圈站約 15 分鐘。",
+        "driving": "國道 1 號高雄端下中山四路轉新光路至成功二路，展館附設地下及平面停車場。"
+      },
+      "url": "https://www.kecc.com.tw/",
+      "source": "高雄展覽館 / 台灣樂齡展會追蹤",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "caretex-osaka-2027",
+      "title": "2027 日本關西大阪照護與復健展（CareTEX 關西）",
+      "titleEn": "CareTEX Kansai / Osaka 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "大阪",
+      "venue": "INTEX Osaka（インテックス大阪）",
+      "address": "1-5-102 Nanko-kita, Suminoe-ku, Osaka 559-0034, Japan",
+      "lat": 34.6373,
+      "lng": 135.4184,
+      "startDate": "2027-11-10",
+      "endDate": "2027-11-12",
+      "openTime": "09:30",
+      "closeTime": "17:00",
+      "recommendedHours": 3.0,
+      "openingHours": "09:30 - 17:00 (JST)",
+      "categories": ["長照", "輔具"],
+      "organizer": "Boutiques, Inc.",
+      "highlights": "西日本最大規模的高齡照護用品、介護科技與復健醫療展，展示智慧床墊感測、移動輔助器、長照餐點與社區照顧數位工具。",
+      "tags": ["日本大阪", "CareTEX關西", "智慧感測", "介護用品"],
+      "transit": {
+        "metro": "Osaka Metro 南港港城線（New Tram）至「中埠頭站（Nakafuto）」步行約 5 分鐘。",
+        "rail": "從難波／梅田搭中央線至「宇宙廣場站（Cosmosquare）」轉 New Tram 約 30 分鐘。",
+        "airport": "關西國際機場（KIX）搭利木津巴士往南港／宇宙廣場方向約 50 分鐘。",
+        "driving": "阪神高速灣岸線「南港北」出口約 5 分鐘。"
+      },
+      "url": "https://kansai.caretex.jp/",
+      "source": "CareTEX Japan / 10times",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "medica-2027",
+      "title": "MEDICA 2027 德國杜塞道夫國際醫療器材展",
+      "titleEn": "MEDICA 2027 World Forum for Medicine",
+      "region": "國外",
+      "country": "德國",
+      "city": "杜塞道夫",
+      "venue": "Messe Düsseldorf",
+      "address": "Stockumer Kirchstraße 61, 40474 Düsseldorf, Germany",
+      "lat": 51.2611,
+      "lng": 6.7406,
+      "startDate": "2027-11-15",
+      "endDate": "2027-11-18",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 4.5,
+      "openingHours": "10:00 - 18:00 (CET)",
+      "categories": ["智慧醫療", "遠距醫療", "輔具"],
+      "organizer": "Messe Düsseldorf GmbH",
+      "highlights": "全球規模第一的醫療技術與醫療器材博覽會！設立 Health IT 數位健康專區、穿戴式遠距醫療、AI 影像診斷、智慧醫院解決方案與物理治療／復健輔具館。",
+      "tags": ["全球最大醫療展", "Health IT", "遠距醫療", "智慧醫材", "物理治療"],
+      "transit": {
+        "metro": "杜塞道夫地鐵 U78 至「MERKUR SPIEL-ARENA / Messe Nord」或 U79 至「Messe Ost」。",
+        "rail": "杜塞道夫中央車站（Düsseldorf Hbf）搭 U78 約 16 分鐘直達展館（憑展會門票多含市區 VRR 交通）。",
+        "airport": "杜塞道夫機場（DUS）搭公車 896 線約 10 分鐘直達。",
+        "driving": "A44 高速公路「Messe / Arena」出口接大型專屬停車場。"
+      },
+      "url": "https://www.medica-tradefair.com/",
+      "source": "MEDICA Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "taiwan-healthcare-expo-2027",
+      "title": "2027 台灣醫療科技展（Taiwan Healthcare+ Expo）",
+      "titleEn": "Taiwan Healthcare+ Expo 2027",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館（TaiNEX 1）",
+      "address": "台北市南港區經貿二路 1 號",
+      "lat": 25.0566,
+      "lng": 121.6177,
+      "startDate": "2027-12-02",
+      "endDate": "2027-12-05",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.5,
+      "openingHours": "10:00 - 18:00（末日至 16:00，以官網公告為準）",
+      "categories": ["智慧醫療", "遠距醫療", "長照"],
+      "organizer": "生策會（IBMI）/ 生策中心",
+      "highlights": "全台規模最大的跨界醫療科技盛會，匯集各大醫學中心智慧病房、AI 臨床輔助、遠距醫療國家隊、銀髮無齡長照與智慧穿戴健康科技。",
+      "tags": ["台灣醫療科技展", "智慧病房", "遠距醫療", "醫學中心", "無齡長照"],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站步行 2 分鐘即達一館。",
+        "rail": "高鐵／台鐵至「南港站」轉捷運板南線 1 站即達南港展覽館站。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘；桃園機場搭機捷轉板南線約 65 分鐘。",
+        "driving": "經貿一路進入南港展覽館一館地下停車場，或停放於中信金融園區周邊停車場。"
+      },
+      "url": "https://expo.taiwan-healthcare.org/",
+      "source": "Taiwan Healthcare+ Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    }
+  ]
+};
+
+</script>
+  <script>
+(() => {
+  "use strict";
+
+  const STORAGE_BOOKMARKS_KEY = "medcare_expo_bookmarks_v1";
+  const STORAGE_PINNED_LIVE_KEY = "medcare_expo_pinned_live_v1";
+  const CATEGORIES = ["輔具", "長照", "遠距醫療", "智慧醫療"];
+
+  const state = {
+    meta: {},
+    exhibitions: [],
+    selectedCategories: new Set(),
+    region: "all",
+    timeRange: "upcoming",
+    month: "all",
+    sortOrder: "date-asc",
+    searchQuery: "",
+    bookmarkOnly: false,
+    viewMode: "grid",
+    bookmarks: new Set(loadJsonStorage(STORAGE_BOOKMARKS_KEY, [])),
+    pinnedLive: loadJsonStorage(STORAGE_PINNED_LIVE_KEY, []),
+    liveSearchCache: [],
+    selectedTransitId: null,
+    routeAId: null,
+    routeBId: null,
+    activeStudioTab: "transit",
+  };
+
+  // Map handles
+  let leafletMap = null;
+  let activeBaseLayer = null;
+  let activeBasemapKey = "openfreemap";
+  let userPickedBasemap = false;
+  let markersLayer = null;
+  let routeLayer = null;
+  const markerById = new Map();
+
+  // ---------- Helpers ----------
+  function loadJsonStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJsonStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function tokenizeQuery(query) {
+    return String(query || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function highlightText(text, query) {
+    const safe = escapeHtml(text);
+    const terms = tokenizeQuery(query);
+    if (!terms.length) return safe;
+    const pattern = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    const regex = new RegExp(`(${pattern})`, "gi");
+    return safe.replace(regex, "<mark>$1</mark>");
+  }
+
+  function parseIsoDate(dateStr) {
+    if (!dateStr) return null;
+    const d = new Date(`${dateStr}T00:00:00`);
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
+
+  function getTodayStart() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  function diffDays(fromDate, toDate) {
+    return Math.round((toDate - fromDate) / 86400000);
+  }
+
+  function getExhibitionStatus(expo) {
+    const today = getTodayStart();
+    const start = parseIsoDate(expo.startDate);
+    const end = parseIsoDate(expo.endDate || expo.startDate);
+
+    if (!start) return { code: "tbd", label: "檔期確認中", daysUntil: 9999, cls: "" };
+    if (today >= start && today <= end) return { code: "live", label: "展出中", daysUntil: 0, cls: "live" };
+    if (today > end) return { code: "ended", label: "已結束", daysUntil: -1, cls: "ended" };
+    const days = diffDays(today, start);
+    return {
+      code: "upcoming",
+      label: days === 0 ? "今日開展" : `還有 ${days} 天`,
+      daysUntil: days,
+      cls: "",
+    };
+  }
+
+  function formatDateRange(startDate, endDate) {
+    if (!startDate) return "檔期更新中";
+    if (!endDate || startDate === endDate) return startDate;
+    return `${startDate} ~ ${endDate}`;
+  }
+
+  function formatDateTimeTw(isoStr) {
+    if (!isoStr) return "尚未記錄";
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return isoStr;
+    return d.toLocaleString("zh-TW", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+  }
+
+  function computeNextSyncDate(meta) {
+    if (meta.nextScheduledUpdate) {
+      const next = new Date(meta.nextScheduledUpdate);
+      if (!Number.isNaN(next.getTime()) && next > new Date()) return next;
+    }
+    const interval = Number(meta.intervalDays) || 3;
+    const base = meta.lastUpdated ? new Date(meta.lastUpdated) : new Date();
+    const next = new Date(base.getTime() + interval * 86400000);
+    while (next <= new Date()) {
+      next.setTime(next.getTime() + interval * 86400000);
+    }
+    return next;
+  }
+
+  function inferCategoriesFromText(text) {
+    const lower = String(text || "").toLowerCase();
+    const matched = [];
+    if (/輔具|復健|輪椅|義肢|無障礙|assistive|rehab|rehacare|exoskeleton|mobility/i.test(lower)) matched.push("輔具");
+    if (/長照|照護|銀髮|高齡|養老|介護|caretex|care show|long-term care|elder/i.test(lower)) matched.push("長照");
+    if (/遠距|遠端|telemedicine|telehealth|remote patient|mhealth|虛擬醫療/i.test(lower)) matched.push("遠距醫療");
+    if (/智慧醫療|數位醫療|醫療科技|ai醫療|smart health|digital health|himss|medica|health it|whx/i.test(lower)) matched.push("智慧醫療");
+    return matched.length ? matched : ["智慧醫療"];
+  }
+
+  function isLikelyExhibition(text) {
+    const includeRe = /(展覽|博覽會|大展|特展|展會|醫療展|照護展|輔具展|expo|exhibition|trade fair|trade show|medica|rehacare|himss|atlife|caretex|care show)/i;
+    const excludeRe = /(股價|盤中|漲停|跌停|財報|營收|招募徵才|判決|車禍)/i;
+    return includeRe.test(text) && !excludeRe.test(text);
+  }
+
+  function hashCode(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i += 1) {
+      h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
+    }
+    return h;
+  }
+
+  // ---------- Geo & Route Math ----------
+  function hasCoords(ex) {
+    return typeof ex?.lat === "number" && typeof ex?.lng === "number" && !Number.isNaN(ex.lat) && !Number.isNaN(ex.lng);
+  }
+
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function timeStrToMins(str, fallbackMins) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(str || "").trim());
+    if (!m) return fallbackMins;
+    return Number(m[1]) * 60 + Number(m[2]);
+  }
+
+  function minsToTimeStr(totalMins) {
+    const clamped = Math.max(0, Math.round(totalMins));
+    const hh = Math.floor(clamped / 60) % 24;
+    const mm = clamped % 60;
+    return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  }
+
+  function getDateOverlap(a, b) {
+    const aStart = parseIsoDate(a.startDate);
+    const aEnd = parseIsoDate(a.endDate || a.startDate);
+    const bStart = parseIsoDate(b.startDate);
+    const bEnd = parseIsoDate(b.endDate || b.startDate);
+    if (!aStart || !aEnd || !bStart || !bEnd) return { overlaps: false, days: 0 };
+    const start = aStart > bStart ? aStart : bStart;
+    const end = aEnd < bEnd ? aEnd : bEnd;
+    if (start > end) return { overlaps: false, days: 0 };
+    const days = diffDays(start, end) + 1;
+    return {
+      overlaps: true,
+      days,
+      startStr: start.toISOString().slice(0, 10),
+      endStr: end.toISOString().slice(0, 10),
+    };
+  }
+
+  function estimateTransitBetween(a, b, km) {
+    if (km < 0.15) {
+      return {
+        feasibleOneDay: true,
+        minutes: 5,
+        mode: "同館區上下樓／步行直達",
+        detail: "兩展位於同一展覽館區內，可直接搭手扶梯或電梯換展廳，幾乎零移動成本。",
+      };
+    }
+    if (km < 0.8) {
+      return {
+        feasibleOneDay: true,
+        minutes: 8,
+        mode: "地下連通道／平面步行",
+        detail: "兩展館緊鄰（例如南港展覽館一館 ↔ 二館），走地下連通道或經貿二路步行約 5–8 分鐘即可抵達，建議中間安排 45 分鐘午餐休息。",
+      };
+    }
+    if (km < 8) {
+      return {
+        feasibleOneDay: true,
+        minutes: 25,
+        mode: "市區捷運／計程車",
+        detail: `兩展場相距約 ${km.toFixed(1)} 公里，搭地鐵／捷運或計程車約 20–30 分鐘可銜接，一日雙展十分輕鬆。`,
+      };
+    }
+    if (km < 45) {
+      return {
+        feasibleOneDay: true,
+        minutes: 45,
+        mode: "都會捷運／通勤鐵路",
+        detail: `兩展場位於同都會區（相距約 ${km.toFixed(1)} 公里），建議搭捷運或通勤電車轉乘，預留 45–60 分鐘跨場與用餐時間。`,
+      };
+    }
+    if (a.country === b.country && km < 450) {
+      const hsrMins = a.country === "台灣" ? 115 : Math.round(50 + km * 0.35);
+      return {
+        feasibleOneDay: true,
+        minutes: hsrMins,
+        mode: a.country === "台灣" ? "高鐵＋捷運跨縣市一日圈" : "高速鐵路跨城接駁",
+        detail: `兩地相距約 ${km.toFixed(0)} 公里（${a.city} ↔ ${b.city}），搭高鐵或新幹線搭配市區捷運約 ${(hsrMins / 60).toFixed(1)} 小時可達，需把握上午場提早出發。`,
+      };
+    }
+    return {
+      feasibleOneDay: false,
+      minutes: Math.round(180 + km / 12),
+      mode: "跨國／遠距離航空移動",
+      detail: `兩展跨越不同國家或遠距城市（直線約 ${km.toFixed(0)} 公里），無法於同一日內輕鬆往返看展，建議分開兩天或安排跨日行程。`,
+    };
+  }
+
+  function scoreVisitOrder(first, second, transitMinutes) {
+    const firstOpen = timeStrToMins(first.openTime, 600);
+    const firstClose = timeStrToMins(first.closeTime, 1080);
+    const secondOpen = timeStrToMins(second.openTime, 600);
+    const secondClose = timeStrToMins(second.closeTime, 1080);
+
+    const dur1 = Math.round((Number(first.recommendedHours) || 3) * 60);
+    const dur2 = Math.round((Number(second.recommendedHours) || 3) * 60);
+
+    const start1 = Math.max(firstOpen, 570); // 09:30 or opening time
+    const end1 = Math.min(firstClose, start1 + dur1);
+    const actualDur1 = Math.max(90, end1 - start1);
+
+    const lunchBuffer = transitMinutes <= 20 ? 45 : 30;
+    const depart1 = start1 + actualDur1;
+    const arrive2 = Math.max(secondOpen, depart1 + transitMinutes + lunchBuffer);
+    const end2 = Math.min(secondClose, arrive2 + dur2);
+    const actualDur2 = end2 - arrive2;
+
+    let score = 0;
+    const reasons = [];
+
+    // Favor starting earlier when first venue opens earlier
+    if (firstOpen < secondOpen) {
+      score += 25;
+      reasons.push(`「${first.city}」第 1 場較早開館（${first.openTime || "09:30"}），可搶先入場避開人潮`);
+    }
+    // Favor placing larger flagship expo in the morning
+    if ((Number(first.recommendedHours) || 3) > (Number(second.recommendedHours) || 3)) {
+      score += 18;
+      reasons.push("將規模較大、需時較長的重點展排在上午，體力最佳且可逛足主要展區");
+    }
+    // Favor finishing before second venue closes with comfortable margin
+    if (actualDur2 >= 120) {
+      score += 30;
+    } else {
+      score -= 40;
+      reasons.push("提醒：下午場剩餘可逛時間較緊湊");
+    }
+    // Slight tie-breaker for domestic/earlier closing first if tight
+    if (secondClose > firstClose) {
+      score += 12;
+      reasons.push(`第 2 場閉館較晚（${second.closeTime || "18:00"}），下午移動後仍有充裕時間`);
+    }
+
+    return {
+      first,
+      second,
+      score,
+      start1,
+      depart1,
+      arrive2,
+      end2,
+      actualDur1,
+      actualDur2,
+      lunchBuffer,
+      reasons,
+    };
+  }
+
+  // ---------- Data Loading ----------
+  async function loadData() {
+    let payload = null;
+    try {
+      const res = await fetch("data/exhibitions.json", { cache: "no-store" });
+      if (res.ok) payload = await res.json();
+    } catch {
+      // Expected when opened directly via file://
+    }
+
+    if (!payload && window.__EXHIBITIONS_DATA__) {
+      payload = window.__EXHIBITIONS_DATA__;
+    }
+
+    if (!payload) {
+      payload = { meta: { intervalDays: 3, sources: [] }, exhibitions: [] };
+    }
+
+    state.meta = payload.meta || {};
+    const baseItems = Array.isArray(payload.exhibitions) ? payload.exhibitions : [];
+    const mergedMap = new Map();
+    for (const item of [...baseItems, ...state.pinnedLive]) {
+      if (item && item.id) mergedMap.set(item.id, item);
+    }
+    state.exhibitions = Array.from(mergedMap.values());
+
+    // Initialize default transit & route picks
+    if (!state.selectedTransitId && state.exhibitions.length) {
+      const atlife = state.exhibitions.find((e) => e.id === "atlife-taiwan-2027");
+      state.selectedTransitId = (atlife || state.exhibitions[0]).id;
+    }
+    if (!state.routeAId || !state.routeBId) {
+      const hasAtlife = state.exhibitions.some((e) => e.id === "atlife-taiwan-2027");
+      const hasTaispo = state.exhibitions.some((e) => e.id === "taispo-2027");
+      if (hasAtlife && hasTaispo) {
+        state.routeAId = "atlife-taiwan-2027";
+        state.routeBId = "taispo-2027";
+      } else if (state.exhibitions.length >= 2) {
+        state.routeAId = state.exhibitions[0].id;
+        state.routeBId = state.exhibitions[1].id;
+      }
+    }
+
+    populateMonthFilter();
+    populateStudioSelects();
+    renderSyncBadges();
+    initMap();
+    renderAll();
+    renderTransitDetails();
+    renderTwoExpoPlan(false);
+  }
+
+  function populateMonthFilter() {
+    const select = document.getElementById("monthFilter");
+    const months = new Set();
+    for (const ex of state.exhibitions) {
+      if (ex.startDate && ex.startDate.length >= 7) months.add(ex.startDate.slice(0, 7));
+    }
+    const sorted = Array.from(months).sort();
+    select.innerHTML = `<option value="all">全部月份</option>`;
+    for (const m of sorted) {
+      const [y, mm] = m.split("-");
+      const opt = document.createElement("option");
+      opt.value = m;
+      opt.textContent = `${y} 年 ${Number(mm)} 月`;
+      select.appendChild(opt);
+    }
+  }
+
+  function populateStudioSelects() {
+    const optsHtml = state.exhibitions
+      .map(
+        (ex) =>
+          `<option value="${escapeHtml(ex.id)}">${ex.region === "國內" ? "🇹🇼" : "🌏"} ${escapeHtml(ex.title)} (${escapeHtml(ex.startDate || "待定")})</option>`
+      )
+      .join("");
+
+    const transitSel = document.getElementById("transitExpoSelect");
+    const routeASel = document.getElementById("routeExpoA");
+    const routeBSel = document.getElementById("routeExpoB");
+
+    transitSel.innerHTML = optsHtml;
+    routeASel.innerHTML = optsHtml;
+    routeBSel.innerHTML = optsHtml;
+
+    if (state.selectedTransitId) transitSel.value = state.selectedTransitId;
+    if (state.routeAId) routeASel.value = state.routeAId;
+    if (state.routeBId) routeBSel.value = state.routeBId;
+  }
+
+  function renderSyncBadges() {
+    const lastUpdatedEl = document.getElementById("lastUpdatedBadge");
+    const nextSyncEl = document.getElementById("nextSyncBadge");
+    const shortEl = document.getElementById("syncStatusShort");
+
+    const interval = state.meta.intervalDays || 3;
+    lastUpdatedEl.textContent = `上次自動抓取：${formatDateTimeTw(state.meta.lastUpdated)}`;
+
+    const nextDate = computeNextSyncDate(state.meta);
+    const hoursLeft = Math.max(1, Math.round((nextDate - new Date()) / 3600000));
+    const daysLeft = Math.floor(hoursLeft / 24);
+    const remHours = hoursLeft % 24;
+    const etaText = daysLeft > 0 ? `${daysLeft} 天 ${remHours} 小時後` : `${hoursLeft} 小時後`;
+    nextSyncEl.textContent = `下次自動更新：${etaText}`;
+    shortEl.textContent = `每 ${interval} 天自動更新`;
+  }
+
+  // ---------- Interactive Map (Leaflet with Zero-403 Tile Fallback) ----------
+  function createDreamGridLayer() {
+    const DreamGrid = L.GridLayer.extend({
+      createTile(coords) {
+        const tile = document.createElement("canvas");
+        const size = this.getTileSize();
+        tile.width = size.x;
+        tile.height = size.y;
+        const ctx = tile.getContext("2d");
+
+        const grad = ctx.createLinearGradient(0, 0, size.x, size.y);
+        grad.addColorStop(0, "#eef4ff");
+        grad.addColorStop(1, "#f3edff");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size.x, size.y);
+
+        ctx.strokeStyle = "rgba(129, 140, 248, 0.22)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(0, 0, size.x, size.y);
+
+        ctx.beginPath();
+        ctx.moveTo(size.x / 2, 0);
+        ctx.lineTo(size.x / 2, size.y);
+        ctx.moveTo(0, size.y / 2);
+        ctx.lineTo(size.x, size.y / 2);
+        ctx.strokeStyle = "rgba(167, 139, 250, 0.14)";
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(99, 102, 241, 0.35)";
+        ctx.font = "10px monospace";
+        ctx.fillText(`z${coords.z} (${coords.x},${coords.y})`, 8, 16);
+        return tile;
+      },
+    });
+    return new DreamGrid();
+  }
+
+  function hasWebGL() {
+    try {
+      const c = document.createElement("canvas");
+      return Boolean(c.getContext("webgl") || c.getContext("webgl2"));
+    } catch {
+      return false;
+    }
+  }
+
+  function createBaseLayer(key) {
+    if (key === "openfreemap" && typeof L.maplibreGL === "function" && hasWebGL()) {
+      return L.maplibreGL({
+        style: "https://tiles.openfreemap.org/styles/liberty",
+        attribution: '&copy; <a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      });
+    }
+
+    if (key === "nlsc") {
+      const nlsc = L.tileLayer("https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}", {
+        maxZoom: 19,
+        minZoom: 5,
+        attribution: '&copy; <a href="https://maps.nlsc.gov.tw/">內政部國土測繪中心</a>',
+      });
+      let errCount = 0;
+      nlsc.on("tileerror", () => {
+        errCount += 1;
+        if (errCount >= 4 && activeBasemapKey === "nlsc") {
+          setBasemap("osmfr", false);
+        }
+      });
+      return nlsc;
+    }
+
+    // Keyless OpenStreetMap France raster layer + OpenMaps fallback + offline DreamGrid
+    const osmFr = L.tileLayer("https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png", {
+      maxZoom: 20,
+      attribution: '&copy; OpenStreetMap France | &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    });
+    let osmFrErr = 0;
+    let switchedFallback = false;
+    osmFr.on("tileerror", () => {
+      osmFrErr += 1;
+      if (!switchedFallback && osmFrErr >= 4) {
+        switchedFallback = true;
+        if (leafletMap && activeBaseLayer === osmFr) {
+          leafletMap.removeLayer(osmFr);
+          const topo = L.tileLayer("https://tile.openmaps.fr/opentopomap/{z}/{x}/{y}.png", {
+            maxZoom: 17,
+            attribution: '&copy; OpenTopoMap (CC-BY-SA)',
+          });
+          let topoErr = 0;
+          topo.on("tileerror", () => {
+            topoErr += 1;
+            if (topoErr >= 4 && leafletMap && activeBaseLayer === topo) {
+              leafletMap.removeLayer(topo);
+              activeBaseLayer = createDreamGridLayer();
+              activeBaseLayer.addTo(leafletMap);
+            }
+          });
+          activeBaseLayer = topo;
+          topo.addTo(leafletMap);
+        }
+      }
+    });
+    return osmFr;
+  }
+
+  function attachBasemapSafety(layer, key) {
+    if (key === "openfreemap" && layer && typeof layer.getMaplibreMap === "function") {
+      try {
+        const ml = layer.getMaplibreMap();
+        if (ml) {
+          let mlErr = 0;
+          ml.on("error", () => {
+            mlErr += 1;
+            if (mlErr >= 3 && activeBasemapKey === "openfreemap") {
+              setBasemap("osmfr", false);
+            }
+          });
+        }
+      } catch {
+        // Ignore if maplibre map handle unavailable
+      }
+    }
+  }
+
+  function setBasemap(key, isUserAction = true) {
+    if (isUserAction) userPickedBasemap = true;
+    activeBasemapKey = key;
+
+    document.querySelectorAll(".basemap-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.basemap === key);
+    });
+
+    if (!leafletMap) return;
+    if (activeBaseLayer && leafletMap.hasLayer(activeBaseLayer)) {
+      leafletMap.removeLayer(activeBaseLayer);
+    }
+    activeBaseLayer = createBaseLayer(key);
+    activeBaseLayer.addTo(leafletMap);
+    attachBasemapSafety(activeBaseLayer, key);
+  }
+
+  function initMap() {
+    const mapEl = document.getElementById("expoMap");
+    const fallbackEl = document.getElementById("mapFallback");
+    if (typeof window.L === "undefined") {
+      mapEl.classList.add("hidden");
+      fallbackEl.classList.remove("hidden");
+      return;
+    }
+
+    mapEl.classList.remove("hidden");
+    fallbackEl.classList.add("hidden");
+
+    if (leafletMap) return;
+    leafletMap = L.map("expoMap", {
+      center: [24.2, 121.0],
+      zoom: 6,
+      scrollWheelZoom: true,
+    });
+
+    // Start immediately with OpenFreeMap if ready, else keyless OSM-FR until MapLibre loads
+    const initialKey = typeof L.maplibreGL === "function" && hasWebGL() ? "openfreemap" : "osmfr";
+    activeBaseLayer = createBaseLayer(initialKey);
+    activeBaseLayer.addTo(leafletMap);
+    attachBasemapSafety(activeBaseLayer, initialKey);
+
+    markersLayer = L.layerGroup().addTo(leafletMap);
+    routeLayer = L.layerGroup().addTo(leafletMap);
+  }
+
+  window.__onLeafletReady = () => {
+    initMap();
+    if (state.exhibitions.length) {
+      renderMapMarkers(getFilteredExhibitions());
+      if (state.activeStudioTab === "planner") {
+        renderTwoExpoPlan(true);
+      }
+    }
+  };
+
+  window.__onMapLibreReady = () => {
+    if (leafletMap && !userPickedBasemap && typeof L.maplibreGL === "function" && hasWebGL()) {
+      setBasemap("openfreemap", false);
+    }
+  };
+
+  function renderMapMarkers(list) {
+    if (!leafletMap || !markersLayer) return;
+    markersLayer.clearLayers();
+    markerById.clear();
+
+    const coordItems = list.filter(hasCoords);
+    // Offset overlapping coordinates slightly so co-located venues (like TaiNEX 1 at same lat/lng) stay clickable
+    const coordCount = new Map();
+
+    for (const ex of coordItems) {
+      const key = `${ex.lat.toFixed(4)},${ex.lng.toFixed(4)}`;
+      const idx = coordCount.get(key) || 0;
+      coordCount.set(key, idx + 1);
+      const jitterLat = ex.lat + idx * 0.00045;
+      const jitterLng = ex.lng + idx * 0.00055;
+
+      const pinClass = ex.region === "國內" ? "pin-domestic" : "pin-intl";
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="custom-expo-pin ${pinClass}"><span>${ex.region === "國內" ? "🏥" : "🌐"}</span></div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -28],
+      });
+
+      const marker = L.marker([jitterLat, jitterLng], { icon });
+      const popupHtml = `
+        <div style="min-width:210px;font-family:var(--font-sans);">
+          <div style="font-size:0.75rem;font-weight:700;color:#6366f1;margin-bottom:3px;">
+            ${ex.region === "國內" ? "🇹🇼 國內" : `🌏 ${escapeHtml(ex.country || "")}`}・${escapeHtml(formatDateRange(ex.startDate, ex.endDate))}
+          </div>
+          <div style="font-weight:700;font-size:0.92rem;margin-bottom:4px;">${escapeHtml(ex.title)}</div>
+          <div style="font-size:0.78rem;color:#4a4575;margin-bottom:8px;">📍 ${escapeHtml(ex.venue)}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="mini-btn mini-btn-primary" onclick="window.__medcareFocusTransit('${escapeHtml(ex.id)}')">查看抵達方式</button>
+            <button type="button" class="mini-btn" onclick="window.__medcareSetRoute('${escapeHtml(ex.id)}')">設為雙展起點</button>
+          </div>
+        </div>
+      `;
+      marker.bindPopup(popupHtml);
+      marker.on("click", () => {
+        state.selectedTransitId = ex.id;
+        document.getElementById("transitExpoSelect").value = ex.id;
+        renderTransitDetails();
+      });
+      marker.addTo(markersLayer);
+      markerById.set(ex.id, marker);
+    }
+
+    if (coordItems.length && (!routeLayer || routeLayer.getLayers().length === 0)) {
+      const bounds = L.latLngBounds(coordItems.map((e) => [e.lat, e.lng]));
+      leafletMap.fitBounds(bounds.pad(0.22), { maxZoom: 12 });
+    }
+  }
+
+  function focusExpoOnMap(id, switchToTransit = true) {
+    const ex = state.exhibitions.find((e) => e.id === id);
+    if (!ex) return;
+
+    state.selectedTransitId = ex.id;
+    document.getElementById("transitExpoSelect").value = ex.id;
+    renderTransitDetails();
+
+    if (switchToTransit) switchStudioTab("transit");
+
+    document.getElementById("mapRouteStudio").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    if (leafletMap && hasCoords(ex)) {
+      leafletMap.flyTo([ex.lat, ex.lng], 15, { duration: 0.9 });
+      const marker = markerById.get(ex.id);
+      if (marker) {
+        setTimeout(() => marker.openPopup(), 450);
+      }
+    }
+  }
+
+  function switchStudioTab(tabName) {
+    state.activeStudioTab = tabName;
+    document.querySelectorAll(".studio-tab").forEach((btn) => {
+      const active = btn.dataset.tab === tabName;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.getElementById("tabTransit").classList.toggle("hidden", tabName !== "transit");
+    document.getElementById("tabPlanner").classList.toggle("hidden", tabName !== "planner");
+  }
+
+  function renderTransitDetails() {
+    const box = document.getElementById("transitDetailsBox");
+    const ex = state.exhibitions.find((e) => e.id === state.selectedTransitId);
+    if (!ex) {
+      box.innerHTML = `<p style="color:var(--ink-muted);">請從上方選擇展覽查看如何抵達。</p>`;
+      return;
+    }
+
+    const t = ex.transit || {};
+    const destQuery = encodeURIComponent(ex.address || `${ex.venue} ${ex.city} ${ex.country}`);
+    const gmapDirUrl = hasCoords(ex)
+      ? `https://www.google.com/maps/dir/?api=1&destination=${ex.lat},${ex.lng}`
+      : `https://www.google.com/maps/search/?api=1&query=${destQuery}`;
+    const appleMapUrl = hasCoords(ex)
+      ? `https://maps.apple.com/?daddr=${ex.lat},${ex.lng}&q=${encodeURIComponent(ex.venue || ex.title)}`
+      : `https://maps.apple.com/?q=${destQuery}`;
+
+    box.innerHTML = `
+      <div class="transit-venue-head">
+        <h4>${escapeHtml(ex.title)}</h4>
+        <div class="transit-venue-addr">
+          📍 <strong>${escapeHtml(ex.venue || "")}</strong>（${escapeHtml(ex.address || `${ex.country || ""} ${ex.city || ""}`)}）<br/>
+          🕒 展期：${escapeHtml(formatDateRange(ex.startDate, ex.endDate))} ｜ 開放：${escapeHtml(ex.openingHours || "依官網公告")}
+        </div>
+      </div>
+
+      <div class="transit-grid">
+        <div class="transit-item">
+          <strong>🚇 捷運 / 地鐵 / 輕軌</strong>
+          ${escapeHtml(t.metro || "請參考展館官方最新捷運接駁與出入口公告。")}
+        </div>
+        <div class="transit-item">
+          <strong>🚄 高鐵 / 鐵路轉乘</strong>
+          ${escapeHtml(t.rail || "可搭高鐵或幹線鐵路至該城市中央車站後轉乘地鐵前往。")}
+        </div>
+        <div class="transit-item">
+          <strong>✈️ 機場前往方式</strong>
+          ${escapeHtml(t.airport || "可利用機場快線或利木津巴士轉乘市區捷運抵達展館。")}
+        </div>
+        <div class="transit-item">
+          <strong>🚗 自行開車與停車</strong>
+          ${escapeHtml(t.driving || "展館周邊多設有大型付費停車場，大型展期建議優先搭乘大眾運輸。")}
+        </div>
+      </div>
+
+      <div class="transit-actions">
+        <a class="pill-btn pill-btn-primary" href="${gmapDirUrl}" target="_blank" rel="noopener noreferrer">Google Maps 導航抵達 ↗</a>
+        <a class="pill-btn pill-btn-soft" href="${appleMapUrl}" target="_blank" rel="noopener noreferrer">Apple 地圖 ↗</a>
+        <button type="button" class="pill-btn pill-btn-glass" id="transitSetAsABtn">🧭 設為雙展規劃起點</button>
+      </div>
+    `;
+
+    document.getElementById("transitSetAsABtn").onclick = () => {
+      state.routeAId = ex.id;
+      document.getElementById("routeExpoA").value = ex.id;
+      switchStudioTab("planner");
+      renderTwoExpoPlan(true);
+    };
+  }
+
+  // ---------- Two-Expo One-Day Optimal Route Planner ----------
+  function clearRouteLayer() {
+    if (routeLayer) routeLayer.clearLayers();
+  }
+
+  function drawRouteOnMap(first, second) {
+    if (!leafletMap || !routeLayer) return;
+    routeLayer.clearLayers();
+    if (!hasCoords(first) || !hasCoords(second)) return;
+
+    const p1 = [first.lat, first.lng];
+    const sameSpot = Math.abs(first.lat - second.lat) < 0.0003 && Math.abs(first.lng - second.lng) < 0.0003;
+    const p2 = sameSpot ? [second.lat + 0.0006, second.lng + 0.0007] : [second.lat, second.lng];
+
+    const poly = L.polyline([p1, p2], {
+      color: "#6366f1",
+      weight: 4,
+      opacity: 0.9,
+      dashArray: "8, 8",
+    });
+    poly.addTo(routeLayer);
+
+    const pin1 = L.marker(p1, {
+      icon: L.divIcon({
+        className: "",
+        html: `<div class="route-step-pin">1</div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
+      }),
+      zIndexOffset: 900,
+    }).bindPopup(`<strong>① 上午首站</strong><br/>${escapeHtml(first.title)}`);
+
+    const pin2 = L.marker(p2, {
+      icon: L.divIcon({
+        className: "",
+        html: `<div class="route-step-pin">2</div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
+      }),
+      zIndexOffset: 900,
+    }).bindPopup(`<strong>② 下午次站</strong><br/>${escapeHtml(second.title)}`);
+
+    pin1.addTo(routeLayer);
+    pin2.addTo(routeLayer);
+
+    const bounds = L.latLngBounds([p1, p2]);
+    leafletMap.fitBounds(bounds.pad(sameSpot ? 0.6 : 0.3), { maxZoom: 16 });
+  }
+
+  function renderTwoExpoPlan(drawOnMap = true) {
+    const out = document.getElementById("routePlanResult");
+    const expoA = state.exhibitions.find((e) => e.id === state.routeAId);
+    const expoB = state.exhibitions.find((e) => e.id === state.routeBId);
+
+    if (!expoA || !expoB) {
+      out.innerHTML = `<p style="color:var(--ink-muted);">請選擇兩個展覽以規劃一日最佳路程。</p>`;
+      return;
+    }
+
+    if (expoA.id === expoB.id) {
+      clearRouteLayer();
+      out.innerHTML = `<div class="route-warning">⚠️ 您選擇了相同的展覽，請選擇兩個不同展覽以規劃一日雙展動線。</div>`;
+      return;
+    }
+
+    const km = hasCoords(expoA) && hasCoords(expoB)
+      ? haversineKm(expoA.lat, expoA.lng, expoB.lat, expoB.lng)
+      : 10;
+
+    const transit = estimateTransitBetween(expoA, expoB, km);
+    const overlap = getDateOverlap(expoA, expoB);
+
+    const planAB = scoreVisitOrder(expoA, expoB, transit.minutes);
+    const planBA = scoreVisitOrder(expoB, expoA, transit.minutes);
+    const best = planAB.score >= planBA.score ? planAB : planBA;
+    const alt = best === planAB ? planBA : planAB;
+
+    const first = best.first;
+    const second = best.second;
+
+    if (drawOnMap) {
+      drawRouteOnMap(first, second);
+    }
+
+    const gmapTwoStopUrl =
+      hasCoords(first) && hasCoords(second)
+        ? `https://www.google.com/maps/dir/?api=1&origin=${first.lat},${first.lng}&destination=${second.lat},${second.lng}&travelmode=${km < 1.2 ? "walking" : "transit"}`
+        : `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(first.venue)}&destination=${encodeURIComponent(second.venue)}`;
+
+    const dateBadge = overlap.overlaps
+      ? `<span class="dream-tag" style="background:#dcfce7;color:#047857;border-color:#6ee7b7;">✅ 展期重疊 ${overlap.days} 天（推薦排在 ${escapeHtml(overlap.startStr)}${overlap.days > 1 ? ` ~ ${escapeHtml(overlap.endStr)}` : ""} 同日參觀）</span>`
+      : `<div class="route-warning">📅 注意：這兩檔展期目前沒有重疊（${escapeHtml(expoA.startDate)} vs ${escapeHtml(expoB.startDate)}），以下為您模擬「若同日參觀」的最佳交通動線與時間配置。</div>`;
+
+    const feasibilityWarning = !transit.feasibleOneDay
+      ? `<div class="route-warning">✈️ 距離提醒：${escapeHtml(transit.detail)}</div>`
+      : "";
+
+    const reasonsHtml = best.reasons.length
+      ? best.reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")
+      : `<li>依開展時間與展區距離評估，此順序可最大化有效看展時數並減少折返。</li>`;
+
+    out.innerHTML = `
+      ${dateBadge}
+      ${feasibilityWarning}
+
+      <div class="route-verdict-box">
+        <h4>🏆 最佳建議順序：① ${escapeHtml(first.city)}・${escapeHtml(first.title)} ➔ ② ${escapeHtml(second.city)}・${escapeHtml(second.title)}</h4>
+        <ul style="margin:4px 0 0;padding-left:18px;color:var(--ink-secondary);">
+          ${reasonsHtml}
+        </ul>
+        <div style="margin-top:6px;font-size:0.78rem;color:var(--ink-muted);">
+          對比反向方案（先逛「${escapeHtml(alt.first.title)}」）：有效看展時間約 ${Math.round((alt.actualDur1 + alt.actualDur2) / 60 * 10) / 10} 小時，本推薦方案綜合動線與開館時段評分更佳。
+        </div>
+      </div>
+
+      <div class="route-metrics">
+        <div class="route-metric-card">
+          <span>兩館直線距離</span>
+          <strong>${km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}</strong>
+        </div>
+        <div class="route-metric-card">
+          <span>跨展預估交通</span>
+          <strong>約 ${transit.minutes} 分</strong>
+        </div>
+        <div class="route-metric-card">
+          <span>建議轉乘方式</span>
+          <strong>${escapeHtml(transit.mode)}</strong>
+        </div>
+      </div>
+
+      <div class="itinerary-timeline">
+        <div class="itinerary-step">
+          <div class="itinerary-time">${minsToTimeStr(best.start1 - 30)} - ${minsToTimeStr(best.start1)}</div>
+          <div>
+            <strong>出發前往第 1 展場：${escapeHtml(first.venue)}</strong><br/>
+            <span style="color:var(--ink-secondary);">${escapeHtml(first.transit?.metro || first.transit?.rail || "建議提早 20 分鐘抵達換證入場。")}</span>
+          </div>
+        </div>
+        <div class="itinerary-step">
+          <div class="itinerary-time">${minsToTimeStr(best.start1)} - ${minsToTimeStr(best.depart1)}</div>
+          <div>
+            <strong>① 上午主展：${escapeHtml(first.title)}</strong><br/>
+            <span style="color:var(--ink-secondary);">建議停留約 ${(best.actualDur1 / 60).toFixed(1)} 小時（涵蓋 ${(first.categories || []).join("、")} 核心展區）。</span>
+          </div>
+        </div>
+        <div class="itinerary-step">
+          <div class="itinerary-time">${minsToTimeStr(best.depart1)} - ${minsToTimeStr(best.arrive2)}</div>
+          <div>
+            <strong>跨場移動 ＋ 午餐補給（${escapeHtml(transit.mode)}）</strong><br/>
+            <span style="color:var(--ink-secondary);">${escapeHtml(transit.detail)}</span>
+          </div>
+        </div>
+        <div class="itinerary-step">
+          <div class="itinerary-time">${minsToTimeStr(best.arrive2)} - ${minsToTimeStr(best.end2)}</div>
+          <div>
+            <strong>② 下午接續：${escapeHtml(second.title)}</strong><br/>
+            <span style="color:var(--ink-secondary);">建議停留約 ${Math.max(0.5, best.actualDur2 / 60).toFixed(1)} 小時（閉館時間 ${escapeHtml(second.closeTime || "18:00")}，預留 20 分鐘整理洽談名片）。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="transit-actions">
+        <a class="pill-btn pill-btn-primary" href="${gmapTwoStopUrl}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟雙展動線 ↗</a>
+      </div>
+    `;
+  }
+
+  function findBestTwoExpoPair() {
+    let bestPair = null;
+    let bestScore = -Infinity;
+
+    for (let i = 0; i < state.exhibitions.length; i += 1) {
+      for (let j = i + 1; j < state.exhibitions.length; j += 1) {
+        const a = state.exhibitions[i];
+        const b = state.exhibitions[j];
+        if (!hasCoords(a) || !hasCoords(b)) continue;
+
+        const km = haversineKm(a.lat, a.lng, b.lat, b.lng);
+        const overlap = getDateOverlap(a, b);
+        let pairScore = 0;
+
+        if (overlap.overlaps) pairScore += 1000 + overlap.days * 20;
+        if (a.region === "國內" && b.region === "國內") pairScore += 120;
+        if (a.city === b.city) pairScore += 300;
+        if (km < 2) pairScore += 400;
+        else if (km < 30) pairScore += 220;
+        else if (km < 400 && a.country === b.country) pairScore += 80;
+        else pairScore -= km * 0.2;
+
+        if (pairScore > bestScore) {
+          bestScore = pairScore;
+          bestPair = [a.id, b.id];
+        }
+      }
+    }
+
+    if (bestPair) {
+      state.routeAId = bestPair[0];
+      state.routeBId = bestPair[1];
+      document.getElementById("routeExpoA").value = bestPair[0];
+      document.getElementById("routeExpoB").value = bestPair[1];
+      switchStudioTab("planner");
+      renderTwoExpoPlan(true);
+    }
+  }
+
+  // ---------- Filtering & Sorting ----------
+  function getFilteredExhibitions() {
+    const terms = tokenizeQuery(state.searchQuery.toLowerCase());
+    const today = getTodayStart();
+
+    const filtered = state.exhibitions.filter((ex) => {
+      if (state.bookmarkOnly && !state.bookmarks.has(ex.id)) return false;
+      if (state.region !== "all" && ex.region !== state.region) return false;
+
+      if (state.selectedCategories.size > 0) {
+        const cats = ex.categories || [];
+        if (!cats.some((c) => state.selectedCategories.has(c))) return false;
+      }
+
+      if (state.month !== "all") {
+        if (!ex.startDate || !ex.startDate.startsWith(state.month)) return false;
+      }
+
+      const status = getExhibitionStatus(ex);
+      if (state.timeRange === "upcoming" && status.code === "ended") return false;
+      if (state.timeRange === "90days") {
+        const start = parseIsoDate(ex.startDate);
+        if (!start || status.code === "ended" || diffDays(today, start) > 90) return false;
+      }
+      if (state.timeRange === "180days") {
+        const start = parseIsoDate(ex.startDate);
+        if (!start || status.code === "ended" || diffDays(today, start) > 180) return false;
+      }
+
+      if (terms.length > 0) {
+        const haystack = [
+          ex.title,
+          ex.titleEn,
+          ex.region,
+          ex.country,
+          ex.city,
+          ex.venue,
+          ex.address,
+          ex.organizer,
+          ex.highlights,
+          ...(ex.categories || []),
+          ...(ex.tags || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        for (const t of terms) {
+          if (!haystack.includes(t)) return false;
+        }
+      }
+
+      return true;
+    });
+
+    filtered.sort((a, b) => {
+      if (state.sortOrder === "date-desc") return (b.startDate || "0000").localeCompare(a.startDate || "0000");
+      if (state.sortOrder === "domestic-first") {
+        if (a.region !== b.region) return a.region === "國內" ? -1 : 1;
+        return (a.startDate || "9999").localeCompare(b.startDate || "9999");
+      }
+      if (state.sortOrder === "updated-desc") return (b.updatedAt || "").localeCompare(a.updatedAt || "");
+      return (a.startDate || "9999").localeCompare(b.startDate || "9999");
+    });
+
+    return filtered;
+  }
+
+  // ---------- Rendering ----------
+  function renderCategoryCounts() {
+    const allCountEl = document.querySelector('[data-count="all"]');
+    if (allCountEl) allCountEl.textContent = String(state.exhibitions.length);
+
+    for (const cat of CATEGORIES) {
+      const count = state.exhibitions.filter((ex) => (ex.categories || []).includes(cat)).length;
+      const el = document.querySelector(`[data-count="${cat}"]`);
+      if (el) el.textContent = String(count);
+    }
+
+    document.getElementById("bookmarkCount").textContent = String(state.bookmarks.size);
+  }
+
+  function renderStats(list) {
+    const domestic = list.filter((e) => e.region === "國內").length;
+    const intl = list.filter((e) => e.region === "國外").length;
+    const upcoming90 = list.filter((e) => {
+      const st = getExhibitionStatus(e);
+      return st.code === "live" || (st.code === "upcoming" && st.daysUntil <= 90);
+    }).length;
+
+    document.getElementById("statTotal").textContent = String(list.length);
+    document.getElementById("statDomestic").textContent = String(domestic);
+    document.getElementById("statIntl").textContent = String(intl);
+    document.getElementById("statUpcoming90").textContent = String(upcoming90);
+  }
+
+  function renderAll() {
+    renderCategoryCounts();
+    const list = getFilteredExhibitions();
+    renderStats(list);
+    renderMapMarkers(list);
+
+    const container = document.getElementById("expoContainer");
+    const emptyState = document.getElementById("emptyState");
+    const summaryEl = document.getElementById("resultsSummary");
+
+    container.className = state.viewMode === "timeline" ? "expo-grid timeline-view" : "expo-grid";
+
+    const activeDesc = [];
+    if (state.selectedCategories.size > 0) activeDesc.push(`領域：${Array.from(state.selectedCategories).join("、")}`);
+    if (state.region !== "all") activeDesc.push(`地區：${state.region}`);
+    if (state.searchQuery.trim()) activeDesc.push(`關鍵字「${state.searchQuery.trim()}」`);
+    if (state.bookmarkOnly) activeDesc.push("僅顯示已收藏");
+
+    summaryEl.textContent =
+      `共顯示 ${list.length} 檔展覽公告` +
+      (activeDesc.length ? `（篩選條件：${activeDesc.join("｜")}）` : "（國內外完整展覽清單）");
+
+    if (list.length === 0) {
+      container.innerHTML = "";
+      emptyState.classList.remove("hidden");
+      return;
+    }
+
+    emptyState.classList.add("hidden");
+    const q = state.searchQuery;
+
+    container.innerHTML = list
+      .map((ex) => {
+        const status = getExhibitionStatus(ex);
+        const isSaved = state.bookmarks.has(ex.id);
+        const regionCls = ex.region === "國內" ? "region-domestic" : "region-intl";
+        const regionLabel = ex.region === "國內" ? "🇹🇼 國內" : `🌏 國外・${escapeHtml(ex.country || "")}`;
+
+        const catsHtml = (ex.categories || [])
+          .map((cat) => `<span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)}</span>`)
+          .join("");
+
+        return `
+          <article class="expo-card" data-id="${escapeHtml(ex.id)}">
+            <div class="expo-card-top">
+              <div class="expo-badges-left">
+                <span class="region-badge ${regionCls}">${regionLabel}</span>
+                <span class="countdown-badge ${status.cls}">${escapeHtml(status.label)}</span>
+              </div>
+              <button
+                type="button"
+                class="bookmark-btn ${isSaved ? "saved" : ""}"
+                data-action="bookmark"
+                data-id="${escapeHtml(ex.id)}"
+                title="${isSaved ? "取消收藏" : "收藏此展覽"}"
+                aria-label="${isSaved ? "取消收藏" : "收藏此展覽"}"
+              >${isSaved ? "⭐" : "☆"}</button>
+            </div>
+
+            <div>
+              <h3 class="expo-title">${highlightText(ex.title, q)}</h3>
+              ${ex.titleEn ? `<div class="expo-title-en">${highlightText(ex.titleEn, q)}</div>` : ""}
+            </div>
+
+            <div class="expo-meta-list">
+              <div class="expo-meta-item">
+                <span>📅</span>
+                <span class="expo-meta-date">${escapeHtml(formatDateRange(ex.startDate, ex.endDate))}</span>
+              </div>
+              <div class="expo-meta-item">
+                <span>📍</span>
+                <span>${highlightText(`${ex.city || ""}・${ex.venue || "展館依官網公告"}`, q)}</span>
+              </div>
+            </div>
+
+            <div class="expo-cat-row">${catsHtml}</div>
+
+            <p class="expo-desc">${highlightText(ex.highlights || "", q)}</p>
+
+            <div class="expo-card-footer">
+              <span style="font-size:0.74rem;color:var(--ink-muted)">來源：${escapeHtml(ex.source || "自動抓取")}</span>
+              <div class="card-action-group" style="flex-wrap:wrap;justify-content:flex-end;">
+                <button type="button" class="mini-btn" data-action="map-transit" data-id="${escapeHtml(ex.id)}" title="在地圖顯示並查看如何抵達">
+                  🗺️ 怎麼去
+                </button>
+                <button type="button" class="mini-btn" data-action="add-route" data-id="${escapeHtml(ex.id)}" title="加入一日雙展路程規劃">
+                  🧭 雙展路線
+                </button>
+                <button type="button" class="mini-btn" data-action="ics" data-id="${escapeHtml(ex.id)}" title="下載 .ics 行事曆">
+                  + 行事曆
+                </button>
+                <button type="button" class="mini-btn mini-btn-primary" data-action="detail" data-id="${escapeHtml(ex.id)}">
+                  詳情
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  // ---------- ICS Calendar Export ----------
+  function downloadIcs(expo) {
+    if (!expo || !expo.startDate) return;
+    const startCompact = expo.startDate.replace(/-/g, "");
+    const endDateObj = parseIsoDate(expo.endDate || expo.startDate);
+    endDateObj.setDate(endDateObj.getDate() + 1);
+    const endCompact = endDateObj.toISOString().slice(0, 10).replace(/-/g, "");
+
+    const icsContent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//MedCare Expo Radar//ZH-TW",
+      "BEGIN:VEVENT",
+      `UID:${expo.id}@medcare-expo-radar`,
+      `DTSTART;VALUE=DATE:${startCompact}`,
+      `DTEND;VALUE=DATE:${endCompact}`,
+      `SUMMARY:${expo.title}`,
+      `LOCATION:${expo.country || ""} ${expo.city || ""} ${expo.venue || ""}`.trim(),
+      `DESCRIPTION:${(expo.highlights || "").replace(/\r?\n/g, " ")}\\n官網：${expo.url || ""}`,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${expo.id}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // ---------- Modals ----------
+  function openDetailModal(id) {
+    const expo = state.exhibitions.find((e) => e.id === id);
+    if (!expo) return;
+
+    const status = getExhibitionStatus(expo);
+    const isSaved = state.bookmarks.has(expo.id);
+    const mapQuery = encodeURIComponent(expo.address || `${expo.venue || ""} ${expo.city || ""} ${expo.country || ""}`.trim());
+    const mapUrl = hasCoords(expo)
+      ? `https://www.google.com/maps/dir/?api=1&destination=${expo.lat},${expo.lng}`
+      : `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+    const catsHtml = (expo.categories || [])
+      .map((c) => `<span class="cat-pill cat-${escapeHtml(c)}">${escapeHtml(c)}</span>`)
+      .join("");
+
+    const tagsHtml = (expo.tags || [])
+      .map((t) => `<span class="detail-tag">#${escapeHtml(t)}</span>`)
+      .join("");
+
+    const transitSummary = expo.transit?.metro || expo.transit?.rail || "可透過當地地鐵與接駁車前往";
+
+    document.getElementById("detailBody").innerHTML = `
+      <div class="detail-header">
+        <div class="expo-badges-left">
+          <span class="region-badge ${expo.region === "國內" ? "region-domestic" : "region-intl"}">
+            ${expo.region === "國內" ? "🇹🇼 國內展覽" : `🌏 國外展覽・${escapeHtml(expo.country || "")}`}
+          </span>
+          <span class="countdown-badge ${status.cls}">${escapeHtml(status.label)}</span>
+        </div>
+        <h2 id="detailTitle" style="margin:6px 0 2px;font-size:1.35rem;">${escapeHtml(expo.title)}</h2>
+        ${expo.titleEn ? `<div style="color:var(--ink-muted);font-size:0.9rem;">${escapeHtml(expo.titleEn)}</div>` : ""}
+        <div class="expo-cat-row" style="margin-top:6px;">${catsHtml}</div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-cell"><span>展覽日期</span><strong>${escapeHtml(formatDateRange(expo.startDate, expo.endDate))}</strong></div>
+        <div class="detail-cell"><span>參觀時間</span><strong>${escapeHtml(expo.openingHours || "依官網最新公告")}</strong></div>
+        <div class="detail-cell"><span>地點 / 城市</span><strong>${escapeHtml(`${expo.country || ""} ${expo.city || ""}`.trim())}</strong></div>
+        <div class="detail-cell"><span>展覽館別</span><strong>${escapeHtml(expo.venue || "待公布")}</strong></div>
+        <div class="detail-cell"><span>主辦單位</span><strong>${escapeHtml(expo.organizer || "主辦單位公告")}</strong></div>
+        <div class="detail-cell"><span>資料來源與更新</span><strong>${escapeHtml(expo.source || "自動抓取")}・${escapeHtml(formatDateTimeTw(expo.updatedAt))}</strong></div>
+      </div>
+
+      <div class="detail-highlights">
+        <strong>展覽核心亮點：</strong><br />
+        ${escapeHtml(expo.highlights || "暫無詳細說明，請點擊下方官方網站查看最新參展名單。")}
+      </div>
+
+      <div class="transit-item" style="margin-bottom:14px;">
+        <strong>🚇 如何抵達重點摘要：</strong>
+        ${escapeHtml(transitSummary)}
+      </div>
+
+      ${tagsHtml ? `<div class="detail-tags">${tagsHtml}</div>` : ""}
+
+      <div class="detail-actions">
+        ${expo.url ? `<a class="pill-btn pill-btn-primary" href="${escapeHtml(expo.url)}" target="_blank" rel="noopener noreferrer">前往展覽官網 ↗</a>` : ""}
+        <button type="button" class="pill-btn pill-btn-soft" id="modalFocusMapBtn">🗺️ 在互動地圖看交通</button>
+        <a class="pill-btn pill-btn-soft" href="${mapUrl}" target="_blank" rel="noopener noreferrer">Google Maps 導航 ↗</a>
+        <button type="button" class="pill-btn pill-btn-glass" id="modalIcsBtn">📅 加入行事曆</button>
+        <button type="button" class="pill-btn pill-btn-glass" id="modalBookmarkBtn">${isSaved ? "⭐ 已收藏" : "☆ 收藏"}</button>
+      </div>
+    `;
+
+    document.getElementById("modalFocusMapBtn").onclick = () => {
+      document.getElementById("detailModal").classList.add("hidden");
+      focusExpoOnMap(expo.id, true);
+    };
+    document.getElementById("modalIcsBtn").onclick = () => downloadIcs(expo);
+    document.getElementById("modalBookmarkBtn").onclick = () => {
+      toggleBookmark(expo.id);
+      openDetailModal(expo.id);
+    };
+
+    document.getElementById("detailModal").classList.remove("hidden");
+  }
+
+  function toggleBookmark(id) {
+    if (state.bookmarks.has(id)) state.bookmarks.delete(id);
+    else state.bookmarks.add(id);
+    saveJsonStorage(STORAGE_BOOKMARKS_KEY, Array.from(state.bookmarks));
+    renderAll();
+  }
+
+  function openAutoSyncModal() {
+    const kv = document.getElementById("syncKvList");
+    const nextDate = computeNextSyncDate(state.meta);
+    const stats = state.meta.lastFetchStats || {};
+
+    kv.innerHTML = `
+      <li>🕒 <strong>抓取週期：</strong>每 ${escapeHtml(state.meta.intervalDays || 3)} 天自動執行</li>
+      <li>✅ <strong>上次成功更新：</strong>${escapeHtml(formatDateTimeTw(state.meta.lastUpdated))}</li>
+      <li>⏭️ <strong>下次預計抓取：</strong>${escapeHtml(formatDateTimeTw(nextDate.toISOString()))}</li>
+      <li>📊 <strong>上次掃描統計：</strong>收錄 ${escapeHtml(stats.fetchedCount ?? state.exhibitions.length)} 檔展覽・自動排除 ${escapeHtml(stats.filteredOutNonExpo ?? 0)} 篇非展覽新聞</li>
+    `;
+
+    const sources = state.meta.sources || [];
+    document.getElementById("sourceCountLabel").textContent = String(sources.length);
+    document.getElementById("sourcesList").innerHTML = sources
+      .map(
+        (s) => `
+        <div class="source-item">
+          <div style="font-weight:700;color:var(--ink-primary);">${escapeHtml(s.name)}</div>
+          <div style="color:var(--ink-muted);margin-top:3px;">範圍：${escapeHtml(s.region)} ｜ 類型：${escapeHtml(s.type)} ｜ 狀態：🟢 運作中</div>
+        </div>
+      `
+      )
+      .join("");
+
+    document.getElementById("autoSyncModal").classList.remove("hidden");
+  }
+
+  // ---------- Live Self-Search (線上自搜尋展覽) ----------
+  async function runLiveExpoSearch(query) {
+    const statusEl = document.getElementById("liveSearchStatus");
+    const resultsEl = document.getElementById("liveSearchResults");
+    const cleanQ = String(query || "").trim();
+    if (!cleanQ) return;
+
+    statusEl.textContent = `🔍 正在連線搜尋「${cleanQ}」相關展覽公告...`;
+    resultsEl.innerHTML = "";
+
+    const searchQuery = /展|expo|fair|conference|show/i.test(cleanQ) ? cleanQ : `${cleanQ} 展覽 expo`;
+    const isZh = /[\u4e00-\u9fff]/.test(searchQuery);
+    const rssUrl = isZh
+      ? `https://news.google.com/rss/search?q=${encodeURIComponent(searchQuery)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`
+      : `https://news.google.com/rss/search?q=${encodeURIComponent(searchQuery)}&hl=en-US&gl=US&ceid=US:en`;
+
+    let items = [];
+    let usedMethod = "";
+
+    try {
+      const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+      const res = await fetch(api);
+      if (res.ok) {
+        const json = await res.json();
+        if (json.status === "ok" && Array.isArray(json.items)) {
+          items = json.items.map((it) => ({
+            title: it.title || "",
+            link: it.link || "",
+            pubDate: it.pubDate || "",
+            description: (it.description || "").replace(/<[^>]+>/g, " ").trim(),
+          }));
+          usedMethod = "Google News RSS 即時檢索";
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+
+    if (!items.length) {
+      try {
+        const proxy = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`;
+        const res = await fetch(proxy);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.contents) {
+            const doc = new DOMParser().parseFromString(json.contents, "text/xml");
+            items = Array.from(doc.querySelectorAll("item")).map((n) => ({
+              title: n.querySelector("title")?.textContent || "",
+              link: n.querySelector("link")?.textContent || "",
+              pubDate: n.querySelector("pubDate")?.textContent || "",
+              description: (n.querySelector("description")?.textContent || "").replace(/<[^>]+>/g, " ").trim(),
+            }));
+            usedMethod = "RSS XML 備援檢索";
+          }
+        }
+      } catch {
+        // Offline or blocked
+      }
+    }
+
+    const localMatches = state.exhibitions.filter((ex) => {
+      const hay = `${ex.title} ${ex.titleEn || ""} ${ex.city || ""} ${ex.country || ""} ${ex.highlights || ""}`.toLowerCase();
+      return tokenizeQuery(cleanQ.toLowerCase()).some((t) => hay.includes(t));
+    });
+
+    const filteredLive = items.filter((it) => isLikelyExhibition(`${it.title} ${it.description}`)).slice(0, 10);
+
+    if (!filteredLive.length && !localMatches.length) {
+      statusEl.innerHTML =
+        `未能取得線上即時結果（可能是離線環境或網路代理暫時忙碌）。您仍可點擊下方直接開啟外部展會搜尋：<br/>` +
+        `<a href="https://10times.com/search?q=${encodeURIComponent(cleanQ)}" target="_blank" rel="noopener noreferrer">前往 10times 全球展會庫搜尋「${escapeHtml(cleanQ)}」↗</a>`;
+      return;
+    }
+
+    statusEl.textContent = `✅ 搜尋完成（${usedMethod || "站內比對"}）：找到 ${filteredLive.length} 筆線上展覽情報與 ${localMatches.length} 筆站內收錄展覽。`;
+
+    state.liveSearchCache = [];
+    const htmlParts = [];
+
+    for (const item of filteredLive) {
+      const cats = inferCategoriesFromText(`${item.title} ${item.description}`);
+      const isDomestic = /台灣|台北|高雄|台中|南港|世貿|taiwan|taipei/i.test(`${item.title} ${item.description}`);
+      const region = isDomestic ? "國內" : "國外";
+      const safeId = `live-${Math.abs(hashCode(item.link || item.title))}`;
+      const alreadyPinned = state.exhibitions.some((e) => e.id === safeId);
+
+      const idx = state.liveSearchCache.length;
+      state.liveSearchCache.push({
+        id: safeId,
+        title: item.title,
+        titleEn: "",
+        region,
+        country: isDomestic ? "台灣" : "國際",
+        city: isDomestic ? "台北" : "依官網",
+        venue: "請參閱原始展覽連結",
+        address: isDomestic ? "台北市南港區經貿二路 1 號" : "",
+        lat: isDomestic ? 25.0566 : null,
+        lng: isDomestic ? 121.6177 : null,
+        startDate: new Date().toISOString().slice(0, 10),
+        endDate: new Date().toISOString().slice(0, 10),
+        openTime: "10:00",
+        closeTime: "18:00",
+        recommendedHours: 3.0,
+        openingHours: "依主辦單位公告",
+        categories: cats,
+        organizer: "線上自搜尋探索",
+        highlights: item.description || item.title,
+        tags: ["線上自搜尋", ...cats],
+        transit: {
+          metro: "依主辦單位官網公告交通方式。",
+          rail: "可查詢鄰近高鐵／幹線車站轉乘。",
+          airport: "依展館所在城市機場快線接駁。",
+          driving: "依展館周邊停車指引。",
+        },
+        url: item.link,
+        source: "線上即時自搜尋",
+        verified: false,
+        updatedAt: new Date().toISOString(),
+      });
+
+      htmlParts.push(`
+        <div class="live-result-item">
+          <div class="live-result-meta">
+            <span class="region-badge ${isDomestic ? "region-domestic" : "region-intl"}">${region}</span>
+            ${cats.map((c) => `<span class="cat-pill cat-${escapeHtml(c)}">${escapeHtml(c)}</span>`).join("")}
+            <span>發佈：${escapeHtml(item.pubDate ? item.pubDate.slice(0, 16) : "最新")}</span>
+          </div>
+          <h4>${escapeHtml(item.title)}</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <a class="mini-btn mini-btn-primary" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">查看原始展覽公告 ↗</a>
+            <button type="button" class="mini-btn" data-pin-idx="${idx}" ${alreadyPinned ? "disabled" : ""}>
+              ${alreadyPinned ? "✓ 已加入站內清單" : "+ 加入我的展覽看板"}
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    resultsEl.innerHTML = htmlParts.join("");
+  }
+
+  // ---------- Event Wiring ----------
+  function resetAllFilters() {
+    state.selectedCategories.clear();
+    state.region = "all";
+    state.timeRange = "upcoming";
+    state.month = "all";
+    state.sortOrder = "date-asc";
+    state.searchQuery = "";
+    state.bookmarkOnly = false;
+
+    document.getElementById("searchInput").value = "";
+    document.getElementById("clearSearchBtn").classList.add("hidden");
+    document.getElementById("timeFilter").value = "upcoming";
+    document.getElementById("monthFilter").value = "all";
+    document.getElementById("sortOrder").value = "date-asc";
+    document.getElementById("bookmarkOnlyBtn").classList.remove("active");
+
+    document.querySelectorAll("#categoryFilters .filter-chip").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.cat === "all");
+    });
+    document.querySelectorAll("#regionFilters .filter-chip").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.region === "all");
+    });
+
+    clearRouteLayer();
+    renderAll();
+  }
+
+  function bindEvents() {
+    // Expose popup bridge helpers safely
+    window.__medcareFocusTransit = (id) => focusExpoOnMap(id, true);
+    window.__medcareSetRoute = (id) => {
+      state.routeAId = id;
+      document.getElementById("routeExpoA").value = id;
+      switchStudioTab("planner");
+      renderTwoExpoPlan(true);
+    };
+
+    document.getElementById("jumpToMapPlannerBtn").addEventListener("click", () => {
+      switchStudioTab("planner");
+      renderTwoExpoPlan(true);
+      document.getElementById("mapRouteStudio").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    searchInput.addEventListener("input", () => {
+      state.searchQuery = searchInput.value;
+      clearSearchBtn.classList.toggle("hidden", !searchInput.value.trim());
+      renderAll();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      state.searchQuery = "";
+      clearSearchBtn.classList.add("hidden");
+      renderAll();
+      searchInput.focus();
+    });
+
+    document.querySelectorAll(".quick-chip[data-kw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kw = btn.dataset.kw || "";
+        searchInput.value = kw;
+        state.searchQuery = kw;
+        clearSearchBtn.classList.remove("hidden");
+        renderAll();
+      });
+    });
+
+    document.getElementById("categoryFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-chip");
+      if (!btn) return;
+      const cat = btn.dataset.cat;
+      if (cat === "all") state.selectedCategories.clear();
+      else if (state.selectedCategories.has(cat)) state.selectedCategories.delete(cat);
+      else state.selectedCategories.add(cat);
+
+      document.querySelectorAll("#categoryFilters .filter-chip").forEach((chip) => {
+        chip.classList.toggle(
+          "active",
+          chip.dataset.cat === "all" ? state.selectedCategories.size === 0 : state.selectedCategories.has(chip.dataset.cat)
+        );
+      });
+      renderAll();
+    });
+
+    document.getElementById("regionFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-chip");
+      if (!btn) return;
+      state.region = btn.dataset.region;
+      document.querySelectorAll("#regionFilters .filter-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.region === state.region);
+      });
+      renderAll();
+    });
+
+    document.getElementById("timeFilter").addEventListener("change", (e) => {
+      state.timeRange = e.target.value;
+      renderAll();
+    });
+    document.getElementById("monthFilter").addEventListener("change", (e) => {
+      state.month = e.target.value;
+      renderAll();
+    });
+    document.getElementById("sortOrder").addEventListener("change", (e) => {
+      state.sortOrder = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("bookmarkOnlyBtn").addEventListener("click", (e) => {
+      state.bookmarkOnly = !state.bookmarkOnly;
+      e.currentTarget.classList.toggle("active", state.bookmarkOnly);
+      renderAll();
+    });
+
+    document.querySelectorAll(".view-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.viewMode = btn.dataset.view;
+        document.querySelectorAll(".view-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderAll();
+      });
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+    document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+
+    // Map Region Zoom Presets
+    document.querySelectorAll(".map-region-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!leafletMap) return;
+        const z = btn.dataset.zoom;
+        if (z === "taiwan") leafletMap.flyTo([23.85, 121.0], 7, { duration: 0.8 });
+        else if (z === "japan") leafletMap.flyTo([35.7, 136.5], 5, { duration: 0.8 });
+        else if (z === "europe") leafletMap.flyTo([48.5, 6.0], 5, { duration: 0.8 });
+        else leafletMap.flyTo([28.0, 45.0], 2, { duration: 0.8 });
+      });
+    });
+
+    // Basemap Switcher
+    document.querySelectorAll(".basemap-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setBasemap(btn.dataset.basemap || "openfreemap", true);
+      });
+    });
+
+    // Studio Tabs
+    document.querySelectorAll(".studio-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchStudioTab(btn.dataset.tab);
+        if (btn.dataset.tab === "planner") renderTwoExpoPlan(true);
+      });
+    });
+
+    document.getElementById("transitExpoSelect").addEventListener("change", (e) => {
+      focusExpoOnMap(e.target.value, false);
+    });
+
+    document.getElementById("routeExpoA").addEventListener("change", (e) => {
+      state.routeAId = e.target.value;
+      renderTwoExpoPlan(true);
+    });
+    document.getElementById("routeExpoB").addEventListener("change", (e) => {
+      state.routeBId = e.target.value;
+      renderTwoExpoPlan(true);
+    });
+
+    document.getElementById("swapRouteBtn").addEventListener("click", () => {
+      const tmp = state.routeAId;
+      state.routeAId = state.routeBId;
+      state.routeBId = tmp;
+      document.getElementById("routeExpoA").value = state.routeAId;
+      document.getElementById("routeExpoB").value = state.routeBId;
+      renderTwoExpoPlan(true);
+    });
+
+    document.getElementById("autoBestPairBtn").addEventListener("click", findBestTwoExpoPair);
+    document.getElementById("clearRouteBtn").addEventListener("click", () => {
+      clearRouteLayer();
+      renderMapMarkers(getFilteredExhibitions());
+    });
+
+    document.querySelectorAll(".route-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.routeAId = btn.dataset.a;
+        state.routeBId = btn.dataset.b;
+        document.getElementById("routeExpoA").value = state.routeAId;
+        document.getElementById("routeExpoB").value = state.routeBId;
+        switchStudioTab("planner");
+        renderTwoExpoPlan(true);
+      });
+    });
+
+    // Card Actions Delegation
+    document.getElementById("expoContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === "bookmark") toggleBookmark(id);
+      else if (action === "detail") openDetailModal(id);
+      else if (action === "ics") {
+        const expo = state.exhibitions.find((x) => x.id === id);
+        if (expo) downloadIcs(expo);
+      } else if (action === "map-transit") {
+        focusExpoOnMap(id, true);
+      } else if (action === "add-route") {
+        if (state.routeAId === id) {
+          switchStudioTab("planner");
+        } else {
+          state.routeBId = state.routeAId && state.routeAId !== id ? id : state.routeBId;
+          if (!state.routeAId) state.routeAId = id;
+          else state.routeBId = id;
+          document.getElementById("routeExpoA").value = state.routeAId;
+          document.getElementById("routeExpoB").value = state.routeBId;
+          switchStudioTab("planner");
+          renderTwoExpoPlan(true);
+        }
+        document.getElementById("mapRouteStudio").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    // Live Search Modal
+    const openLiveModal = (prefill = "") => {
+      const modal = document.getElementById("liveSearchModal");
+      const input = document.getElementById("liveSearchInput");
+      if (prefill) input.value = prefill;
+      modal.classList.remove("hidden");
+      input.focus();
+      if (prefill) runLiveExpoSearch(prefill);
+    };
+
+    document.getElementById("openLiveSearchBtn").addEventListener("click", () => openLiveModal());
+    document.getElementById("triggerWebSearchBtn").addEventListener("click", () => openLiveModal(searchInput.value.trim()));
+    document.getElementById("emptyLiveSearchBtn").addEventListener("click", () => openLiveModal(searchInput.value.trim()));
+
+    document.getElementById("liveSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runLiveExpoSearch(document.getElementById("liveSearchInput").value);
+    });
+
+    document.querySelectorAll(".live-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.q || "";
+        document.getElementById("liveSearchInput").value = q;
+        runLiveExpoSearch(q);
+      });
+    });
+
+    document.getElementById("liveSearchResults").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pin-idx]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.pinIdx);
+      const expo = state.liveSearchCache[idx];
+      if (!expo) return;
+      if (!state.exhibitions.some((x) => x.id === expo.id)) {
+        state.exhibitions.push(expo);
+        state.pinnedLive.push(expo);
+        saveJsonStorage(STORAGE_PINNED_LIVE_KEY, state.pinnedLive);
+        populateMonthFilter();
+        populateStudioSelects();
+        renderAll();
+      }
+      btn.textContent = "✓ 已加入站內清單";
+      btn.disabled = true;
+    });
+
+    document.getElementById("openAutoSyncBtn").addEventListener("click", openAutoSyncModal);
+    document.getElementById("footerAutoSyncLink").addEventListener("click", openAutoSyncModal);
+
+    const closePairs = [
+      ["closeDetailModal", "detailModal"],
+      ["closeLiveSearchModal", "liveSearchModal"],
+      ["closeAutoSyncModal", "autoSyncModal"],
+    ];
+    for (const [btnId, modalId] of closePairs) {
+      const modalEl = document.getElementById(modalId);
+      document.getElementById(btnId).addEventListener("click", () => modalEl.classList.add("hidden"));
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) modalEl.classList.add("hidden");
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.add("hidden"));
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    bindEvents();
+    loadData();
+  });
+})();
+
+</script>
+  <!-- Non-blocking async Leaflet + OpenFreeMap (no API key, no 403) loader -->
+  <script>
+    (function () {
+      function loadCss(href) {
+        var css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = href;
+        document.head.appendChild(css);
+      }
+      function loadScript(src, onLoad, onErr) {
+        var s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        if (onLoad) s.onload = onLoad;
+        if (onErr) s.onerror = onErr;
+        document.body.appendChild(s);
+      }
+
+      function loadMapLibreChain() {
+        loadCss("https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css");
+        loadScript("https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js", function () {
+          loadScript("https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js", function () {
+            if (typeof window.__onMapLibreReady === "function") {
+              window.__onMapLibreReady();
+            }
+          });
+        });
+      }
+
+      loadCss("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
+      loadScript(
+        "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+        function () {
+          if (typeof window.__onLeafletReady === "function") {
+            window.__onLeafletReady();
+          }
+          loadMapLibreChain();
+        },
+        function () {
+          loadCss("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css");
+          loadScript("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", function () {
+            if (typeof window.__onLeafletReady === "function") {
+              window.__onLeafletReady();
+            }
+            loadMapLibreChain();
+          });
+        }
+      );
+    })();
+  </script>
+</body>
+</html>

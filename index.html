@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedCare Expo Radar｜輔具・長照・遠距與智慧醫療展覽雷達</title>
+  <meta name="description" content="僅收錄國內外輔具、長照、遠距醫療與智慧醫療展覽公告資訊。內建互動地圖、展場交通指南與一日雙展最佳路程規劃。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #18182b;
+      --ink-sub: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+    .container { width: min(1240px, calc(100% - 32px)); margin-inline: auto; min-width: 0; }
+
+    /* Top Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 60px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-sub);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-soft { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+
+    .main-content { padding: 24px 0 56px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      min-width: 0;
+    }
+
+    /* Hero */
+    .hero-title {
+      margin: 8px 0;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.25;
+      text-wrap: balance;
+      max-width: 24ch;
+    }
+    .hero-desc { margin: 0 0 18px; color: var(--ink-sub); max-width: 70ch; font-size: 0.95rem; }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 8px 6px 14px;
+      background: #fff;
+      min-width: 0;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-sub);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .stat-box {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+    .stat-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.4rem; font-weight: 700; color: var(--ink); }
+    .stat-label { font-size: 0.8rem; color: var(--ink-muted); }
+
+    /* Filters */
+    .filter-grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; }
+    .filter-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .filter-label { font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .secondary-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .select-control {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      text-overflow: ellipsis;
+    }
+    .inline-select-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--ink-sub); min-width: 0; }
+    .inline-select-wrap select { width: auto; max-width: 220px; }
+
+    /* Map Studio: strict minmax(0, 1fr) prevents <select> blowout */
+    .studio-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+    .studio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+      min-width: 0;
+    }
+    .map-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .expo-map {
+      width: 100%;
+      height: 460px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #eef2ff;
+    }
+    .side-col {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .tab-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #e2e8f0; padding: 4px; border-radius: 10px; }
+    .tab-btn { border: none; background: transparent; padding: 8px; border-radius: 7px; font-family: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--ink-sub); }
+    .tab-btn.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .planner-select-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 8px;
+      align-items: end;
+      min-width: 0;
+    }
+    .field-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; }
+    .info-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; min-width: 0; }
+    .metrics-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+
+    /* Cards Grid */
+    .expo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+    .expo-grid.timeline-view { grid-template-columns: minmax(0, 1fr); }
+    .expo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .card-meta-line { font-size: 0.78rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .card-title { margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: break-word; }
+    .card-desc { margin: 0; font-size: 0.86rem; color: var(--ink-sub); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(15, 23, 42, 0.45); display: grid; place-items: center; padding: 16px; }
+    .modal-card { width: min(680px, 100%); max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 16px; border: 1px solid var(--border); padding: 24px; position: relative; min-width: 0; }
+    .modal-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    mark { background: #e0e7ff; color: #312e81; padding: 0 2px; border-radius: 3px; }
+    .custom-pin { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,0.25); }
+    .pin-dom { background: #2563eb; }
+    .pin-intl { background: #6d28d9; }
+
+    @media (max-width: 1024px) {
+      .studio-layout { grid-template-columns: minmax(0, 1fr); }
+      .side-col { max-height: none; }
+      .expo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .expo-grid { grid-template-columns: minmax(0, 1fr); }
+      .planner-select-grid { grid-template-columns: minmax(0, 1fr); }
+      .metrics-3 { grid-template-columns: minmax(0, 1fr); }
+      .expo-map { height: 320px; }
+      .panel { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">MedCare Expo Radar</a>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#expoContainer">展覽總覽</a>
+        <a href="#mapRouteStudio">互動地圖</a>
+        <a href="#mapRouteStudio" id="navPlannerLink">雙展規劃</a>
+      </nav>
+      <button type="button" class="btn btn-primary" id="openLiveSearchBtn">線上自搜尋展覽</button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="panel">
+      <div class="card-meta-line" id="heroMetaLine">僅收錄國內外醫療與照護展覽公告 · 讀取更新資訊中...</div>
+      <h1 class="hero-title">全球輔具、長照、遠距與智慧醫療展覽公告</h1>
+      <p class="hero-desc">彙整台灣與國際指標性醫療照護展覽檔期、展館地圖與交通抵達指南，支援即時關鍵字搜尋、多維篩選與一日雙展最佳路程規劃。</p>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋展覽名稱、城市、國家、展館或主題（例：ATLife、南港、高雄、日本、德國...）" />
+        <button type="button" id="clearSearchBtn" class="btn hidden">清除</button>
+        <button type="button" id="triggerWebSearchBtn" class="btn btn-primary">線上探索</button>
+      </div>
+
+      <div class="quick-row">
+        <span style="font-size:0.8rem;color:var(--ink-muted)">熱門快搜：</span>
+        <button type="button" class="chip-btn" data-kw="南港展覽館">南港展覽館</button>
+        <button type="button" class="chip-btn" data-kw="ATLife">ATLife</button>
+        <button type="button" class="chip-btn" data-kw="高雄">高雄展覽館</button>
+        <button type="button" class="chip-btn" data-kw="日本">日本</button>
+        <button type="button" class="chip-btn" data-kw="德國">德國</button>
+        <button type="button" class="chip-btn" data-kw="AI">AI 智慧</button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box"><div class="stat-num" id="statTotal">0</div><div class="stat-label">符合展覽總數</div></div>
+        <div class="stat-box"><div class="stat-num" id="statDomestic">0</div><div class="stat-label">國內展覽</div></div>
+        <div class="stat-box"><div class="stat-num" id="statIntl">0</div><div class="stat-label">國外展覽</div></div>
+        <div class="stat-box"><div class="stat-num" id="statUpcoming90">0</div><div class="stat-label">90 天內開展</div></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="展覽篩選">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <span class="filter-label">主題領域（可多選）</span>
+          <div class="btn-group" id="categoryFilters">
+            <button type="button" class="chip-btn active" data-cat="all">全部領域</button>
+            <button type="button" class="chip-btn" data-cat="輔具">輔具</button>
+            <button type="button" class="chip-btn" data-cat="長照">長照</button>
+            <button type="button" class="chip-btn" data-cat="遠距醫療">遠距醫療</button>
+            <button type="button" class="chip-btn" data-cat="智慧醫療">智慧醫療</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">展覽地區</span>
+          <div class="btn-group" id="regionFilters">
+            <button type="button" class="chip-btn active" data-region="all">全部地區</button>
+            <button type="button" class="chip-btn" data-region="國內">國內（台灣）</button>
+            <button type="button" class="chip-btn" data-region="國外">國外（國際）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="secondary-filters">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0;">
+          <label class="inline-select-wrap">檔期：<select id="timeFilter" class="select-control">
+            <option value="upcoming">即將開展／展出中</option>
+            <option value="all">全部檔期</option>
+            <option value="90days">未來 90 天內</option>
+            <option value="180days">未來半年內</option>
+          </select></label>
+          <label class="inline-select-wrap">月份：<select id="monthFilter" class="select-control"><option value="all">全部月份</option></select></label>
+          <label class="inline-select-wrap">排序：<select id="sortOrder" class="select-control">
+            <option value="date-asc">日期由近到遠</option>
+            <option value="date-desc">日期由遠到近</option>
+            <option value="domestic-first">國內優先</option>
+          </select></label>
+          <button type="button" class="chip-btn" id="bookmarkOnlyBtn">已收藏 (<span id="bookmarkCount">0</span>)</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="chip-btn active" data-view="grid">卡片</button>
+          <button type="button" class="chip-btn" data-view="timeline">時程表</button>
+          <button type="button" class="chip-btn" id="resetFiltersBtn">重設</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="mapRouteStudio">
+      <div class="studio-header">
+        <div>
+          <div class="card-meta-line" style="color:var(--accent);font-weight:600;">動態展館地圖 · 交通抵達指南 · 一日雙展路線</div>
+          <h2 style="margin:4px 0 0;font-size:1.25rem;">互動展場地圖與一日雙展路程規劃</h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="chip-btn map-region-btn" data-zoom="taiwan">台灣展館</button>
+          <button type="button" class="chip-btn map-region-btn" data-zoom="japan">日本展館</button>
+          <button type="button" class="chip-btn map-region-btn" data-zoom="europe">歐洲展館</button>
+          <button type="button" class="chip-btn map-region-btn" data-zoom="world">全球總覽</button>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <div class="map-col">
+          <div id="expoMap" class="expo-map"></div>
+          <div id="mapFallback" class="expo-map hidden" style="display:grid;place-items:center;padding:20px;text-align:center;color:var(--ink-sub);">
+            地圖載入受限時，右側仍可完整查詢交通抵達方式與一日雙展動線。
+          </div>
+        </div>
+        <div class="side-col">
+          <div class="tab-bar">
+            <button type="button" class="tab-btn active" data-tab="transit">如何抵達展場</button>
+            <button type="button" class="tab-btn" data-tab="planner">一日雙展路程</button>
+          </div>
+          <div id="tabTransit">
+            <label class="field-col" style="margin-bottom:10px;">
+              選擇展覽
+              <select id="transitExpoSelect" class="select-control"></select>
+            </label>
+            <div id="transitDetailsBox" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+          <div id="tabPlanner" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="planner-select-grid">
+              <label class="field-col">展場 A<select id="routeExpoA" class="select-control"></select></label>
+              <button type="button" class="btn" id="swapRouteBtn" style="height:36px;">⇄</button>
+              <label class="field-col">展場 B<select id="routeExpoB" class="select-control"></select></label>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-primary" id="autoBestPairBtn">自動推薦最佳雙展</button>
+              <button type="button" class="btn" id="clearRouteBtn">清除路線</button>
+            </div>
+            <div id="routePlanResult" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="resultsSummary" style="font-size:0.9rem;color:var(--ink-sub);padding:0 4px;"></div>
+    <section id="expoContainer" class="expo-grid"></section>
+  </main>
+
+  <footer style="border-top:1px solid var(--border);background:#fff;padding:18px 0;font-size:0.84rem;color:var(--ink-muted);">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+      <span>MedCare Expo Radar — 國內外輔具、長照、遠距與智慧醫療展覽雷達</span>
+      <span>GitHub Pages 單檔響應式版本（無外部相對路徑依賴）</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-card"><div id="detailBody"></div></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="liveSearchModal">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <h2 style="margin:0;font-size:1.25rem;">線上自搜尋最新醫療／輔具展覽</h2>
+        <button type="button" class="btn" id="closeLiveSearchModal">關閉</button>
+      </div>
+      <form id="liveSearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
+        <input type="text" id="liveSearchInput" class="search-input" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px;" placeholder="輸入關鍵字，例：輔具 展覽 2027" required />
+        <button type="submit" class="btn btn-primary">搜尋</button>
+      </form>
+      <div id="liveSearchStatus" style="font-size:0.85rem;color:var(--ink-sub);margin-bottom:10px;">輸入關鍵字開始連線搜尋。</div>
+      <div id="liveSearchResults" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <script>
+    window.__EXHIBITIONS_DATA__ = {
+  "meta": {
+    "siteTitle": "MedCare Expo Radar｜智慧醫療與長照輔具展覽雷達",
+    "lastUpdated": "2026-12-13T22:30:00+08:00",
+    "intervalDays": 3,
+    "nextScheduledUpdate": "2026-12-16T08:00:00+08:00",
+    "autoUpdateEngine": "GitHub Actions (cron: 0 0 */3 * *) + Local PowerShell / Python Scraper",
+    "sources": [
+      {
+        "name": "臺灣輔具暨長期照護大展 ATLife / 台灣醫療科技展官方資訊",
+        "region": "國內",
+        "type": "Official / RSS",
+        "status": "active"
+      },
+      {
+        "name": "外貿協會 Medical Taiwan / TaiSPO / BIO Asia-Taiwan",
+        "region": "國內",
+        "type": "Official / RSS",
+        "status": "active"
+      },
+      {
+        "name": "台北國際照顧博覽會 Cares Expo / 智慧城市展 / 高雄樂無齡博覽會",
+        "region": "國內",
+        "type": "Official / RSS",
+        "status": "active"
+      },
+      {
+        "name": "Google News RSS（輔具・長照・遠距醫療・智慧醫療展覽專題）",
+        "region": "國內外",
+        "type": "RSS Search",
+        "status": "active"
+      },
+      {
+        "name": "MEDICA / REHACARE / HIMSS / WHX / CareTEX 國際展會追蹤",
+        "region": "國外",
+        "type": "Global Feed",
+        "status": "active"
+      }
+    ],
+    "lastFetchStats": {
+      "fetchedCount": 19,
+      "newAdded": 19,
+      "filteredOutNonExpo": 28
+    }
+  },
+  "exhibitions": [
+    {
+      "id": "whx-dubai-2027",
+      "title": "WHX Dubai 2027 世界健康博覽會（原 Arab Health）",
+      "titleEn": "World Health Expo Dubai 2027 (Formerly Arab Health)",
+      "region": "國外",
+      "country": "阿聯",
+      "city": "杜拜",
+      "venue": "Dubai Exhibition Centre (Expo City) & DWTC",
+      "address": "Sheikh Zayed Rd, Trade Centre 2, Dubai, UAE",
+      "lat": 25.2255,
+      "lng": 55.2886,
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-28",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 4,
+      "openingHours": "10:00 - 18:00 (GST)",
+      "categories": [
+        "智慧醫療",
+        "遠距醫療",
+        "輔具"
+      ],
+      "organizer": "Informa Markets",
+      "highlights": "由擁有 50 年歷史的 Arab Health 全面升級更名為 WHX Dubai，為中東及全球規模最大的醫療盛會之一，涵蓋 AI 智慧醫療、遠距醫療平台、醫療器材與復健照護設備。",
+      "tags": [
+        "AI醫療",
+        "遠距診療",
+        "數位健康",
+        "復健設備",
+        "中東最大展"
+      ],
+      "transit": {
+        "metro": "杜拜地鐵紅線（Red Line）至「World Trade Centre Station」出站即達 DWTC；或至「Expo 2020 Station」抵達 Expo City 展區。",
+        "rail": "兩大展區之間可搭乘杜拜地鐵紅線直達串聯（約 35 分鐘）。",
+        "airport": "由杜拜國際機場（DXB）搭地鐵紅線約 20 分鐘直達 World Trade Centre 站。",
+        "driving": "沿 Sheikh Zayed Road（E11）前往 Trade Centre 交流道，館區設有多層立體停車場。"
+      },
+      "url": "https://www.worldhealthexpo.com/",
+      "source": "WHX Official / 國際醫療展會追蹤",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "caretex-nagoya-2027",
+      "title": "2027 日本名古屋照護科技與高齡福祉展（CareTEX 名古屋）",
+      "titleEn": "CareTEX Nagoya 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "名古屋",
+      "venue": "Port Messe Nagoya（名古屋市國際展示場）",
+      "address": "2-2 Kinjofuto, Minato-ku, Nagoya, Aichi 455-0848, Japan",
+      "lat": 35.0487,
+      "lng": 136.8469,
+      "startDate": "2027-02-03",
+      "endDate": "2027-02-04",
+      "openTime": "09:30",
+      "closeTime": "17:00",
+      "recommendedHours": 3,
+      "openingHours": "09:30 - 17:00 (JST)",
+      "categories": [
+        "長照",
+        "輔具"
+      ],
+      "organizer": "Boutiques, Inc.",
+      "highlights": "日本中部地區規模最大的 B2B 長照產業專業展，展出介護機器人、離床感測系統、高齡移動輔具、沐浴輔具與長照機構管理數位化方案。",
+      "tags": [
+        "日本長照",
+        "介護機器人",
+        "照護輔具",
+        "高齡福祉"
+      ],
+      "transit": {
+        "metro": "名古屋臨海高速鐵道青波線（Aonami Line）至終點「金城埠頭站（Kinjofuto）」步行約 5 分鐘。",
+        "rail": "從 JR「名古屋站」轉乘青波線約 24 分鐘直達金城埠頭站。",
+        "airport": "從中部國際機場（NGO）搭名鐵機場線至金山或名古屋站，轉青波線約 65 分鐘。",
+        "driving": "伊勢灣岸自動車道「名港中央 IC」下交流道約 3 分鐘即達金城埠頭停車場。"
+      },
+      "url": "https://nagoya.caretex.jp/",
+      "source": "CareTEX Japan / 10times",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "smart-city-health-taipei-2027",
+      "title": "2027 智慧城市展｜AI 賦能・大健康城市特展",
+      "titleEn": "Smart City Summit & Expo 2027 - AI-Enabled Healthy City",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館二館（TaiNEX 2）",
+      "address": "台北市南港區經貿二路 2 號",
+      "lat": 25.0545,
+      "lng": 121.6181,
+      "startDate": "2027-03-16",
+      "endDate": "2027-03-19",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3,
+      "openingHours": "10:00 - 18:00（末日至 17:00）",
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "organizer": "台北市電腦商業同業公會",
+      "highlights": "聚焦「AI-Enabled Healthy City」，將醫療場域從醫院延伸至居家與社區，展示智慧穿戴、非侵入式生理感測、AI 疾病風險預測與在宅遠距照護系統。",
+      "tags": [
+        "智慧穿戴",
+        "在宅醫療",
+        "AI健康預測",
+        "遠距生理監測"
+      ],
+      "transit": {
+        "metro": "捷運板南線（藍線）或文湖線（棕線）至「南港展覽館站」1 號出口，經地下連通道直達二館。",
+        "rail": "高鐵或台鐵至「南港站」下車，轉乘捷運板南線 1 站即達（或沿市民大道步行約 12 分鐘）。",
+        "airport": "桃園機場捷運至台北車站轉板南線約 65 分鐘；松山機場搭文湖線直達約 20 分鐘。",
+        "driving": "國道 1 號汐止／東湖交流道或國道 3 號南港交流道接環東大道下經貿二路，地下備有付費停車場。"
+      },
+      "url": "https://smartcity.org.tw/",
+      "source": "Smart City Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "care-show-japan-2027",
+      "title": "Care Show Japan 2027 日本東京高齡照顧與健康產業綜合展",
+      "titleEn": "Care Show Japan 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "東京",
+      "venue": "Tokyo Big Sight（東京國際展示場）",
+      "address": "3-11-1 Ariake, Koto-ku, Tokyo 135-0063, Japan",
+      "lat": 35.6298,
+      "lng": 139.7942,
+      "startDate": "2027-03-17",
+      "endDate": "2027-03-19",
+      "openTime": "10:00",
+      "closeTime": "17:00",
+      "recommendedHours": 3.5,
+      "openingHours": "10:00 - 17:00 (JST)",
+      "categories": [
+        "長照",
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "organizer": "Informa Markets Japan",
+      "highlights": "針對超高齡社會打造的指標性跨領域盛會，整合 CareTech 照護科技、IoT 遠距巡房與睡眠監測、復健預防醫學及高齡健康管理解決方案。",
+      "tags": [
+        "CareTech",
+        "超高齡社會",
+        "IoT監測",
+        "東京展覽"
+      ],
+      "transit": {
+        "metro": "臨海線（Rinkai Line）至「國際展示場站」步行 7 分鐘；或百合海鷗號（Yurikamome）至「東京 Big Sight 站」步行 3 分鐘。",
+        "rail": "從 JR「東京站」搭山手線至新橋站轉百合海鷗號約 32 分鐘。",
+        "airport": "羽田機場搭利木津巴士約 25 分鐘直達；成田機場搭利木津巴士約 65 分鐘直達。",
+        "driving": "首都高速灣岸線「臨海副都心」或「有明」出口約 5 分鐘。"
+      },
+      "url": "https://www.care-show.com/",
+      "source": "Informa Markets / Care Show Japan",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "himss-global-2027",
+      "title": "HIMSS 2027 全球健康資訊與數位醫療展覽會",
+      "titleEn": "HIMSS 2027 Global Health Conference & Exhibition",
+      "region": "國外",
+      "country": "美國",
+      "city": "芝加哥",
+      "venue": "McCormick Place, Chicago, IL",
+      "address": "2301 S King Dr, Chicago, IL 60616, USA",
+      "lat": 41.8512,
+      "lng": -87.6169,
+      "startDate": "2027-04-05",
+      "endDate": "2027-04-08",
+      "openTime": "08:30",
+      "closeTime": "18:00",
+      "recommendedHours": 4,
+      "openingHours": "08:30 - 18:00 (CDT)",
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "organizer": "HIMSS",
+      "highlights": "全球最具影響力的智慧醫療與健康資訊技術盛會，聚焦醫療 AI 臨床決策、FHIR 資料互通、遠距醫療生態系、虛擬照護病房與醫療資安。",
+      "tags": [
+        "數位醫療",
+        "遠距照護",
+        "醫療AI",
+        "HIS系統",
+        "美國展"
+      ],
+      "transit": {
+        "metro": "CTA 綠線（Green Line）至「Cermak-McCormick Place Station」步行約 8 分鐘；亦可搭大會官方接駁巴士。",
+        "rail": "Metra Electric District 通勤鐵路直達「McCormick Place Station」室內連通道。",
+        "airport": "從歐海爾機場（ORD）搭 CTA 藍線至市區轉乘約 55 分鐘；中途機場（MDW）搭橘線轉公車約 35 分鐘。",
+        "driving": "沿 Lake Shore Drive（US-41）或 I-55 接 McCormick Place Lot A / C 停車場。"
+      },
+      "url": "https://www.himssconference.com/",
+      "source": "HIMSS Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "atlife-taiwan-2027",
+      "title": "2027 臺灣輔具暨長期照護大展（ATLife）",
+      "titleEn": "Assistive Technology for Life 2027 (ATLife)",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館 1樓（TaiNEX 1）",
+      "address": "台北市南港區經貿二路 1 號 1 樓",
+      "lat": 25.0566,
+      "lng": 121.6177,
+      "startDate": "2027-05-13",
+      "endDate": "2027-05-16",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.5,
+      "openingHours": "10:00 - 18:00（末日至 17:00）",
+      "categories": [
+        "輔具",
+        "長照",
+        "智慧醫療"
+      ],
+      "organizer": "展昭國際企業 / 國立陽明交通大學 ICF 暨輔助科技研究中心",
+      "highlights": "臺灣規模最大、全球前五大的輔具暨長照專業展！2027 年擴大規劃「智慧科技輔具與 AI 應用」、「銀髮長照園區」與「政府長照 3.0 形象館」，涵蓋行動輔具、外骨骼、智慧居家照護。",
+      "tags": [
+        "ATLife",
+        "長照3.0",
+        "智慧輔具",
+        "科技租賃",
+        "南港展覽館"
+      ],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站步行 2 分鐘即達一館大門。",
+        "rail": "高鐵／台鐵至「南港站」轉捷運板南線 1 站至南港展覽館站（全館無障礙電梯友善）。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘；桃園機場搭機捷轉板南線約 65 分鐘。",
+        "driving": "經貿一路／經貿二路入口進入南港展覽館一館地下停車場（設有身心障礙專用車位與復康巴士上下客區）。"
+      },
+      "url": "https://www.chanchao.com.tw/ATLife/",
+      "source": "展昭國際 / ATLife 官方公告",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "taispo-2027",
+      "title": "2027 台灣國際運動及健身展（TaiSPO｜含樂齡運動與復健促進區）",
+      "titleEn": "TaiSPO 2027 - Sports, Fitness & Active Aging",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館二館（TaiNEX 2）",
+      "address": "台北市南港區經貿二路 2 號",
+      "lat": 25.0545,
+      "lng": 121.6181,
+      "startDate": "2027-05-13",
+      "endDate": "2027-05-15",
+      "openTime": "09:30",
+      "closeTime": "18:00",
+      "recommendedHours": 2.5,
+      "openingHours": "09:30 - 18:00（末日至 16:00）",
+      "categories": [
+        "輔具",
+        "智慧醫療"
+      ],
+      "organizer": "中華民國對外貿易發展協會（TAITRA）",
+      "highlights": "與 ATLife 輔具長照展同檔期舉辦！涵蓋高齡預防肌少症訓練器材、智慧穿戴體適能監測、水療復健與運動健康管理系統，最適合與南港一館 ATLife 規劃成「一日雙展」。",
+      "tags": [
+        "樂齡運動",
+        "復健健身",
+        "智慧穿戴",
+        "與ATLife同期"
+      ],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站，依指標步行地下連通道 3 分鐘至二館。",
+        "rail": "高鐵／台鐵「南港站」轉捷運板南線 1 站即達；若從一館 ATLife 步行前往二館僅需約 4 分鐘。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘。",
+        "driving": "南港展覽館二館地下停車場入口位於經貿二路，或與一館共用停車場步行前往。"
+      },
+      "url": "https://www.taispo.com.tw/",
+      "source": "TAITRA 外貿協會",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "caretex-sendai-2027",
+      "title": "2027 日本仙台照護產業展（CareTEX 仙台）",
+      "titleEn": "CareTEX Sendai 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "仙台",
+      "venue": "Yume Messe Miyagi（夢メッセみやぎ）",
+      "address": "3-1-7 Minato, Miyagino-ku, Sendai, Miyagi 983-0001, Japan",
+      "lat": 38.2738,
+      "lng": 141.0033,
+      "startDate": "2027-05-26",
+      "endDate": "2027-05-27",
+      "openTime": "09:30",
+      "closeTime": "17:00",
+      "recommendedHours": 2.5,
+      "openingHours": "09:30 - 17:00 (JST)",
+      "categories": [
+        "長照",
+        "輔具"
+      ],
+      "organizer": "Boutiques, Inc.",
+      "highlights": "日本東北地區規模最大的照護與福祉專業展，集中展示高齡者福祉用具、復健訓練設備、防跌感測與長照機構人力減負系統。",
+      "tags": [
+        "日本東北",
+        "長照系統",
+        "福祉用具",
+        "防跌感測"
+      ],
+      "transit": {
+        "metro": "JR 仙石線至「中野榮站（Nakanosakae）」出站步行約 15 分鐘或轉乘計程車／接駁車 5 分鐘。",
+        "rail": "從 JR「仙台站」搭仙石線往石卷方向約 18 分鐘。",
+        "airport": "仙台機場搭仙台機場鐵道至仙台站轉仙石線約 45 分鐘。",
+        "driving": "仙台東部道路「仙台港北 IC」下交流道約 5 分鐘。"
+      },
+      "url": "https://sendai.caretex.jp/",
+      "source": "CareTEX Japan / 10times",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "digital-health-world-congress-2027",
+      "title": "2027 英國倫敦數位健康與遠距醫療世界大會暨展覽",
+      "titleEn": "Digital Health World Congress 2027",
+      "region": "國外",
+      "country": "英國",
+      "city": "倫敦",
+      "venue": "London Exhibition & Conference Venue (Docklands / ExCeL Zone)",
+      "address": "One Western Gateway, Royal Victoria Dock, London E16 1XL, UK",
+      "lat": 51.5085,
+      "lng": 0.0298,
+      "startDate": "2027-05-27",
+      "endDate": "2027-05-28",
+      "openTime": "09:00",
+      "closeTime": "17:30",
+      "recommendedHours": 3,
+      "openingHours": "09:00 - 17:30 (BST)",
+      "categories": [
+        "遠距醫療",
+        "智慧醫療"
+      ],
+      "organizer": "Digital Health World Congress",
+      "highlights": "匯集歐洲遠距醫療（Telemedicine）、行動醫療（mHealth）、AI 臨床分流與居家慢性病遠端監測新創與醫院採購代表。",
+      "tags": [
+        "Telemedicine",
+        "mHealth",
+        "居家監測",
+        "英國倫敦"
+      ],
+      "transit": {
+        "metro": "倫敦伊麗莎白線（Elizabeth Line）或 DLR 輕軌至「Custom House Station」直通展館。",
+        "rail": "倫敦市中心 Liverpool Street / Paddington 搭伊麗莎白線約 15–22 分鐘直達。",
+        "airport": "倫敦城市機場（LCY）搭 DLR 約 10 分鐘；希斯洛機場（LHR）搭伊麗莎白線直達約 45 分鐘。",
+        "driving": "經 A13 幹道轉 Royal Docks 出口，館區附設地下停車空間。"
+      },
+      "url": "https://digitalhealthworldcongress.com/",
+      "source": "國際數位醫療展會追蹤",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "himss-europe-2027",
+      "title": "HIMSS Europe 2027 歐洲智慧醫療暨數位健康展",
+      "titleEn": "HIMSS European Health Conference & Exhibition 2027",
+      "region": "國外",
+      "country": "西班牙",
+      "city": "巴塞隆納",
+      "venue": "Fira Barcelona Gran Via",
+      "address": "Av. Joan Carles I, 64, 08908 L'Hospitalet de Llobregat, Barcelona, Spain",
+      "lat": 41.3545,
+      "lng": 2.1282,
+      "startDate": "2027-06-08",
+      "endDate": "2027-06-10",
+      "openTime": "09:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.5,
+      "openingHours": "09:00 - 18:00 (CEST)",
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "organizer": "HIMSS Europe",
+      "highlights": "歐洲指標性智慧醫療與遠距健康展覽，探討跨境醫療數據空間（EHDS）、AI 輔助診斷、智慧醫院與遠端病患照護（RPM）。",
+      "tags": [
+        "RPM遠距監測",
+        "智慧醫院",
+        "歐洲醫療展",
+        "AI診斷"
+      ],
+      "transit": {
+        "metro": "巴塞隆納地鐵 L9 Sud 線至「Fira」或「Europa | Fira」站步行 3 分鐘。",
+        "rail": "FGC 鐵路至「Europa | Fira Station」出站即達北入口。",
+        "airport": "從巴塞隆納機場（BCN）搭地鐵 L9 Sud 線僅約 15 分鐘直達 Fira 站。",
+        "driving": "沿 Gran Via de les Corts Catalanes（C-31）直達展館停車場。"
+      },
+      "url": "https://www.himsseuropeconference.eu/",
+      "source": "HIMSS Europe Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "medical-taiwan-2027",
+      "title": "2027 台灣國際醫療暨健康照護展（Medical Taiwan）",
+      "titleEn": "Medical Taiwan 2027",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館二館（TaiNEX 2）",
+      "address": "台北市南港區經貿二路 2 號",
+      "lat": 25.0545,
+      "lng": 121.6181,
+      "startDate": "2027-06-17",
+      "endDate": "2027-06-19",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3,
+      "openingHours": "10:00 - 18:00（檔期依主辦單位公告動態更新）",
+      "categories": [
+        "智慧醫療",
+        "遠距醫療",
+        "輔具",
+        "長照"
+      ],
+      "organizer": "中華民國對外貿易發展協會（TAITRA）",
+      "highlights": "台灣連結全球醫材供應鏈的重要 B2B 展覽，涵蓋「智慧醫療」、「全齡照護」、「遠距醫療設備」與「醫材新創 M-novator」專區。（註：2027 確切檔期將隨官網公告每 3 天自動同步更新）",
+      "tags": [
+        "外貿協會",
+        "醫材供應鏈",
+        "全齡照護",
+        "遠距醫療設備",
+        "M-novator"
+      ],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口經地下連通道直達二館。",
+        "rail": "高鐵／台鐵「南港站」轉乘板南線 1 站即達。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘；桃園機場搭機捷轉板南線約 65 分鐘。",
+        "driving": "經貿二路地下停車場可停放自小客車與無障礙車輛。"
+      },
+      "url": "https://www.medicaltaiwan.com.tw/",
+      "source": "TAITRA 外貿協會追蹤",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "caretex-fukuoka-2027",
+      "title": "2027 日本福岡照護產業展（CareTEX 福岡）",
+      "titleEn": "CareTEX Fukuoka 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "福岡",
+      "venue": "Marine Messe Fukuoka（マリンメッセ福岡）",
+      "address": "7-1 Okihamacho, Hakata-ku, Fukuoka 812-0031, Japan",
+      "lat": 33.6038,
+      "lng": 130.4041,
+      "startDate": "2027-07-14",
+      "endDate": "2027-07-15",
+      "openTime": "09:30",
+      "closeTime": "17:00",
+      "recommendedHours": 2.5,
+      "openingHours": "09:30 - 17:00 (JST)",
+      "categories": [
+        "長照",
+        "輔具"
+      ],
+      "organizer": "Boutiques, Inc.",
+      "highlights": "九州地區規模最大的長照與福祉機器展，集中展出護理支援機器人、無障礙居住改造、居家照護軟硬體與復健輔具。",
+      "tags": [
+        "日本九州",
+        "居家照護",
+        "護理機器人",
+        "無障礙設備"
+      ],
+      "transit": {
+        "metro": "福岡市地下鐵「吳服町站」或「中洲川端站」步行約 15 分鐘，或轉乘西鐵巴士 88／99 路至展場前。",
+        "rail": "從 JR「博多站」搭西鐵 BRT 快速公車約 12 分鐘直達 Marine Messe 前。",
+        "airport": "福岡機場搭地鐵至博多站（5 分鐘）再轉西鐵巴士約 15 分鐘即達。",
+        "driving": "福岡都市高速「築港」或「東濱」匝道下約 3 分鐘。"
+      },
+      "url": "https://fukuoka.caretex.jp/",
+      "source": "CareTEX Japan / 10times",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "bio-asia-taiwan-2027",
+      "title": "2027 亞洲生技大展（BIO Asia-Taiwan｜智慧醫療與精準健康）",
+      "titleEn": "BIO Asia-Taiwan 2027 Exhibition",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館 4樓（TaiNEX 1）",
+      "address": "台北市南港區經貿二路 1 號 4 樓",
+      "lat": 25.0566,
+      "lng": 121.6177,
+      "startDate": "2027-07-28",
+      "endDate": "2027-07-31",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3,
+      "openingHours": "10:00 - 18:00（末日至 17:00）",
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "organizer": "台灣生物產業發展協會 / 展昭國際",
+      "highlights": "亞洲生技與數位醫療年度旗艦展，涵蓋 AI 智慧醫療、精準檢測、遠距健康照護與高齡再生醫療科技。",
+      "tags": [
+        "亞洲生技展",
+        "精準健康",
+        "AI智慧醫療",
+        "南港一館"
+      ],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站，搭手扶梯至 4 樓展廳。",
+        "rail": "高鐵／台鐵至「南港站」轉捷運板南線 1 站即達。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘。",
+        "driving": "經貿一路進入南港展覽館一館地下停車場。"
+      },
+      "url": "https://bioasiataiwan.com/",
+      "source": "BIO Asia-Taiwan Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "rehacare-2027",
+      "title": "REHACARE International 2027 德國杜塞道夫國際復健及輔具展",
+      "titleEn": "REHACARE International 2027",
+      "region": "國外",
+      "country": "德國",
+      "city": "杜塞道夫",
+      "venue": "Messe Düsseldorf",
+      "address": "Stockumer Kirchstraße 61, 40474 Düsseldorf, Germany",
+      "lat": 51.2611,
+      "lng": 6.7406,
+      "startDate": "2027-09-15",
+      "endDate": "2027-09-18",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 4,
+      "openingHours": "10:00 - 18:00（末日至 17:00 CEST）",
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "organizer": "Messe Düsseldorf GmbH",
+      "highlights": "全球歷史最悠久、規模最大的復健科技與輔具專業展！涵蓋電動輪椅、神經復健外骨骼、無障礙出行、居家照護系統與數位輔助溝通（AAC）設備。",
+      "tags": [
+        "全球最大輔具展",
+        "德國杜塞道夫",
+        "外骨骼",
+        "復健科技",
+        "AAC輔具"
+      ],
+      "transit": {
+        "metro": "杜塞道夫地鐵 U78 至「MERKUR SPIEL-ARENA / Messe Nord」或 U79 至「Messe Ost / Stockumer Kirchstr.」。",
+        "rail": "從杜塞道夫中央車站（Düsseldorf Hbf）搭 U78 約 16 分鐘直達展館北門。",
+        "airport": "杜塞道夫機場（DUS）搭公車 896 線約 10 分鐘直達展館入口，極為便利。",
+        "driving": "A44 高速公路「Messe / Arena」交流道直達 P1/P2 停車場。"
+      },
+      "url": "https://www.rehacare.com/",
+      "source": "REHACARE Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "cares-expo-taipei-2027",
+      "title": "2027 第八屆台北國際照顧博覽會（Cares Expo Taipei）",
+      "titleEn": "8th Cares Expo Taipei 2027",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館 4樓（TaiNEX 1）",
+      "address": "台北市南港區經貿二路 1 號 4 樓",
+      "lat": 25.0566,
+      "lng": 121.6177,
+      "startDate": "2027-09-30",
+      "endDate": "2027-10-02",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.5,
+      "openingHours": "10:00 - 18:00（10/02 展至 17:00）",
+      "categories": [
+        "長照",
+        "輔具",
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "organizer": "創新長照 AnkeCare",
+      "highlights": "台灣最具代表性的長照產業跨界盛會，涵蓋「長照產業」、「照顧科技 CareTech」、「居家與社區照顧」、「輔具復能」及「智慧健康照護」，串聯 B2B2C 完整照護生態圈。",
+      "tags": [
+        "台北國際照顧博覽會",
+        "CareTech",
+        "居家照護",
+        "在宅急症",
+        "長照產業"
+      ],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站，搭電梯直上 4 樓展館。",
+        "rail": "高鐵／台鐵至「南港站」轉捷運板南線 1 站即達。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘；桃園機場搭機捷轉板南線約 65 分鐘。",
+        "driving": "國道 1 號／3 號接環東大道下經貿二路，館內設有地下停車場。"
+      },
+      "url": "https://www.caresexpo.com/",
+      "source": "Cares Expo Taipei 官方公告",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "happy-aging-kaohsiung-2027",
+      "title": "2027 樂無齡博覽會（高雄場｜高齡照護與樂齡生活展）",
+      "titleEn": "Happy Aging Expo Kaohsiung 2027",
+      "region": "國內",
+      "country": "台灣",
+      "city": "高雄",
+      "venue": "高雄展覽館 北館（KECC）",
+      "address": "高雄市前鎮區成功二路 39 號",
+      "lat": 22.6079,
+      "lng": 120.2997,
+      "startDate": "2027-11-05",
+      "endDate": "2027-11-07",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 2.5,
+      "openingHours": "10:00 - 18:00",
+      "categories": [
+        "長照",
+        "輔具"
+      ],
+      "organizer": "樂無齡博覽會籌備委員會",
+      "highlights": "南台灣指標性高齡友善與樂齡健康博覽會，聚焦長期照護服務、居家無障礙設備、銀髮輔具體驗與全齡預防醫學。",
+      "tags": [
+        "高雄展覽館",
+        "樂無齡",
+        "南台灣長照",
+        "銀髮輔具"
+      ],
+      "transit": {
+        "metro": "高雄輕軌（C8 高雄展覽館站）步行約 3 分鐘；或捷運紅線「三多商圈站（R8）」2 號出口步行約 10 分鐘。",
+        "rail": "高鐵「左營站」轉乘高雄捷運紅線至三多商圈站（約 16 分鐘），轉輕軌或步行即可抵達。",
+        "airport": "高雄小港機場（KHH）搭捷運紅線直達三多商圈站約 15 分鐘。",
+        "driving": "國道 1 號高雄端下中山四路轉新光路至成功二路，展館附設地下及平面停車場。"
+      },
+      "url": "https://www.kecc.com.tw/",
+      "source": "高雄展覽館 / 台灣樂齡展會追蹤",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "caretex-osaka-2027",
+      "title": "2027 日本關西大阪照護與復健展（CareTEX 關西）",
+      "titleEn": "CareTEX Kansai / Osaka 2027",
+      "region": "國外",
+      "country": "日本",
+      "city": "大阪",
+      "venue": "INTEX Osaka（インテックス大阪）",
+      "address": "1-5-102 Nanko-kita, Suminoe-ku, Osaka 559-0034, Japan",
+      "lat": 34.6373,
+      "lng": 135.4184,
+      "startDate": "2027-11-10",
+      "endDate": "2027-11-12",
+      "openTime": "09:30",
+      "closeTime": "17:00",
+      "recommendedHours": 3,
+      "openingHours": "09:30 - 17:00 (JST)",
+      "categories": [
+        "長照",
+        "輔具"
+      ],
+      "organizer": "Boutiques, Inc.",
+      "highlights": "西日本最大規模的高齡照護用品、介護科技與復健醫療展，展示智慧床墊感測、移動輔助器、長照餐點與社區照顧數位工具。",
+      "tags": [
+        "日本大阪",
+        "CareTEX關西",
+        "智慧感測",
+        "介護用品"
+      ],
+      "transit": {
+        "metro": "Osaka Metro 南港港城線（New Tram）至「中埠頭站（Nakafuto）」步行約 5 分鐘。",
+        "rail": "從難波／梅田搭中央線至「宇宙廣場站（Cosmosquare）」轉 New Tram 約 30 分鐘。",
+        "airport": "關西國際機場（KIX）搭利木津巴士往南港／宇宙廣場方向約 50 分鐘。",
+        "driving": "阪神高速灣岸線「南港北」出口約 5 分鐘。"
+      },
+      "url": "https://kansai.caretex.jp/",
+      "source": "CareTEX Japan / 10times",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "medica-2027",
+      "title": "MEDICA 2027 德國杜塞道夫國際醫療器材展",
+      "titleEn": "MEDICA 2027 World Forum for Medicine",
+      "region": "國外",
+      "country": "德國",
+      "city": "杜塞道夫",
+      "venue": "Messe Düsseldorf",
+      "address": "Stockumer Kirchstraße 61, 40474 Düsseldorf, Germany",
+      "lat": 51.2611,
+      "lng": 6.7406,
+      "startDate": "2027-11-15",
+      "endDate": "2027-11-18",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 4.5,
+      "openingHours": "10:00 - 18:00 (CET)",
+      "categories": [
+        "智慧醫療",
+        "遠距醫療",
+        "輔具"
+      ],
+      "organizer": "Messe Düsseldorf GmbH",
+      "highlights": "全球規模第一的醫療技術與醫療器材博覽會！設立 Health IT 數位健康專區、穿戴式遠距醫療、AI 影像診斷、智慧醫院解決方案與物理治療／復健輔具館。",
+      "tags": [
+        "全球最大醫療展",
+        "Health IT",
+        "遠距醫療",
+        "智慧醫材",
+        "物理治療"
+      ],
+      "transit": {
+        "metro": "杜塞道夫地鐵 U78 至「MERKUR SPIEL-ARENA / Messe Nord」或 U79 至「Messe Ost」。",
+        "rail": "杜塞道夫中央車站（Düsseldorf Hbf）搭 U78 約 16 分鐘直達展館（憑展會門票多含市區 VRR 交通）。",
+        "airport": "杜塞道夫機場（DUS）搭公車 896 線約 10 分鐘直達。",
+        "driving": "A44 高速公路「Messe / Arena」出口接大型專屬停車場。"
+      },
+      "url": "https://www.medica-tradefair.com/",
+      "source": "MEDICA Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    },
+    {
+      "id": "taiwan-healthcare-expo-2027",
+      "title": "2027 台灣醫療科技展（Taiwan Healthcare+ Expo）",
+      "titleEn": "Taiwan Healthcare+ Expo 2027",
+      "region": "國內",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館（TaiNEX 1）",
+      "address": "台北市南港區經貿二路 1 號",
+      "lat": 25.0566,
+      "lng": 121.6177,
+      "startDate": "2027-12-02",
+      "endDate": "2027-12-05",
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "recommendedHours": 3.5,
+      "openingHours": "10:00 - 18:00（末日至 16:00，以官網公告為準）",
+      "categories": [
+        "智慧醫療",
+        "遠距醫療",
+        "長照"
+      ],
+      "organizer": "生策會（IBMI）/ 生策中心",
+      "highlights": "全台規模最大的跨界醫療科技盛會，匯集各大醫學中心智慧病房、AI 臨床輔助、遠距醫療國家隊、銀髮無齡長照與智慧穿戴健康科技。",
+      "tags": [
+        "台灣醫療科技展",
+        "智慧病房",
+        "遠距醫療",
+        "醫學中心",
+        "無齡長照"
+      ],
+      "transit": {
+        "metro": "捷運板南線／文湖線「南港展覽館站」1 號出口出站步行 2 分鐘即達一館。",
+        "rail": "高鐵／台鐵至「南港站」轉捷運板南線 1 站即達南港展覽館站。",
+        "airport": "松山機場搭文湖線直達約 20 分鐘；桃園機場搭機捷轉板南線約 65 分鐘。",
+        "driving": "經貿一路進入南港展覽館一館地下停車場，或停放於中信金融園區周邊停車場。"
+      },
+      "url": "https://expo.taiwan-healthcare.org/",
+      "source": "Taiwan Healthcare+ Official",
+      "verified": true,
+      "updatedAt": "2026-12-13T22:30:00+08:00"
+    }
+  ]
+};
+  </script>
+  <script>
+    (function () {
+      const payload = window.__EXHIBITIONS_DATA__ || { meta: {}, exhibitions: [] };
+      const state = {
+        exhibitions: payload.exhibitions || [],
+        categories: new Set(),
+        region: "all",
+        timeRange: "upcoming",
+        month: "all",
+        sortOrder: "date-asc",
+        searchQuery: "",
+        bookmarkOnly: false,
+        viewMode: "grid",
+        bookmarks: new Set(JSON.parse(localStorage.getItem("medcare_expo_bookmarks_v1") || "[]")),
+        transitId: (payload.exhibitions[5] || payload.exhibitions[0] || {}).id || "",
+        routeAId: "atlife-taiwan-2027",
+        routeBId: "taispo-2027",
+      };
+
+      let map = null, markersLayer = null, routeLayer = null;
+      const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      const hasCoords = (e) => e && typeof e.lat === "number" && typeof e.lng === "number";
+      const haversine = (a1, o1, a2, o2) => {
+        const R = 6371, rad = (d) => d * Math.PI / 180;
+        const dLat = rad(a2 - a1), dLng = rad(o2 - o1);
+        const x = Math.sin(dLat/2)**2 + Math.cos(rad(a1))*Math.cos(rad(a2))*Math.sin(dLng/2)**2;
+        return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+      };
+
+      function getStatus(ex) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const s = ex.startDate ? new Date(ex.startDate + "T00:00:00") : null;
+        const e = ex.endDate ? new Date(ex.endDate + "T00:00:00") : s;
+        if (!s || isNaN(s)) return { code: "tbd", label: "檔期確認中", days: 9999 };
+        if (today >= s && today <= e) return { code: "live", label: "展出中", days: 0 };
+        if (today > e) return { code: "ended", label: "已結束", days: -1 };
+        const d = Math.round((s - today) / 86400000);
+        return { code: "upcoming", label: d === 0 ? "今日開展" : "還有 " + d + " 天", days: d };
+      }
+
+      function getFiltered() {
+        const terms = state.searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        return state.exhibitions.filter((ex) => {
+          if (state.bookmarkOnly && !state.bookmarks.has(ex.id)) return false;
+          if (state.region !== "all" && ex.region !== state.region) return false;
+          if (state.categories.size && !(ex.categories || []).some((c) => state.categories.has(c))) return false;
+          if (state.month !== "all" && !(ex.startDate || "").startsWith(state.month)) return false;
+          const st = getStatus(ex);
+          if (state.timeRange === "upcoming" && st.code === "ended") return false;
+          if (state.timeRange === "90days" && (st.code === "ended" || st.days > 90)) return false;
+          if (state.timeRange === "180days" && (st.code === "ended" || st.days > 180)) return false;
+          if (terms.length) {
+            const hay = [ex.title, ex.titleEn, ex.country, ex.city, ex.venue, ex.highlights, ...(ex.categories || []), ...(ex.tags || [])].join(" ").toLowerCase();
+            if (!terms.every((t) => hay.includes(t))) return false;
+          }
+          return true;
+        }).sort((a, b) => {
+          if (state.sortOrder === "date-desc") return (b.startDate || "").localeCompare(a.startDate || "");
+          if (state.sortOrder === "domestic-first" && a.region !== b.region) return a.region === "國內" ? -1 : 1;
+          return (a.startDate || "9999").localeCompare(b.startDate || "9999");
+        });
+      }
+
+      function renderCards() {
+        const list = getFiltered();
+        document.getElementById("statTotal").textContent = list.length;
+        document.getElementById("statDomestic").textContent = list.filter((e) => e.region === "國內").length;
+        document.getElementById("statIntl").textContent = list.filter((e) => e.region === "國外").length;
+        document.getElementById("statUpcoming90").textContent = list.filter((e) => { const s = getStatus(e); return s.code === "live" || (s.code === "upcoming" && s.days <= 90); }).length;
+        document.getElementById("bookmarkCount").textContent = state.bookmarks.size;
+        document.getElementById("resultsSummary").textContent = "共顯示 " + list.length + " 檔展覽公告";
+
+        const container = document.getElementById("expoContainer");
+        container.className = state.viewMode === "timeline" ? "expo-grid timeline-view" : "expo-grid";
+        container.innerHTML = list.map((ex) => {
+          const st = getStatus(ex);
+          const saved = state.bookmarks.has(ex.id);
+          return `
+            <article class="expo-card">
+              <div class="card-meta-line">
+                <span>${ex.region === "國內" ? "台灣" : esc(ex.country)}</span>
+                <span>·</span>
+                <span style="font-family:var(--font-mono)">${esc(ex.startDate)} ~ ${esc(ex.endDate)}</span>
+                <span>·</span>
+                <span>${esc(st.label)}</span>
+              </div>
+              <h3 class="card-title">${esc(ex.title)}</h3>
+              <div style="font-size:0.84rem;color:var(--ink-sub);">${esc(ex.city)} · ${esc(ex.venue)}</div>
+              <div style="font-size:0.78rem;color:var(--accent);font-weight:600;">${(ex.categories || []).map(esc).join(" / ")}</div>
+              <p class="card-desc">${esc(ex.highlights)}</p>
+              <div class="card-footer">
+                <button type="button" class="chip-btn" data-act="bookmark" data-id="${esc(ex.id)}">${saved ? "已收藏" : "收藏"}</button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="chip-btn" data-act="transit" data-id="${esc(ex.id)}">怎麼去</button>
+                  <button type="button" class="chip-btn" data-act="detail" data-id="${esc(ex.id)}">詳情</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+        renderMapMarkers(list);
+      }
+
+      function renderTransit() {
+        const ex = state.exhibitions.find((e) => e.id === state.transitId) || state.exhibitions[0];
+        if (!ex) return;
+        const t = ex.transit || {};
+        document.getElementById("transitDetailsBox").innerHTML = `
+          <div class="info-card"><strong>${esc(ex.title)}</strong><br/><span style="color:var(--ink-sub)">${esc(ex.venue)}</span></div>
+          <div class="info-card"><strong>捷運 / 地鐵</strong><br/>${esc(t.metro || "依官網公告")}</div>
+          <div class="info-card"><strong>高鐵 / 鐵路</strong><br/>${esc(t.rail || "依官網公告")}</div>
+          <div class="info-card"><strong>機場 / 開車</strong><br/>${esc(t.airport || "")} ${esc(t.driving || "")}</div>
+        `;
+      }
+
+      function renderPlan() {
+        const a = state.exhibitions.find((e) => e.id === state.routeAId);
+        const b = state.exhibitions.find((e) => e.id === state.routeBId);
+        const out = document.getElementById("routePlanResult");
+        if (!a || !b || a.id === b.id) {
+          out.innerHTML = '<div class="info-card">請選擇兩個不同的展覽。</div>';
+          return;
+        }
+        const km = hasCoords(a) && hasCoords(b) ? haversine(a.lat, a.lng, b.lat, b.lng) : 10;
+        const mins = km < 0.8 ? 8 : km < 15 ? 30 : km < 450 && a.country === b.country ? 110 : 240;
+        out.innerHTML = `
+          <div class="info-card" style="background:#eef2ff;border-color:#c7d2fe;">
+            <strong>建議順序：1. ${esc(a.city)}·${esc(a.title)} → 2. ${esc(b.city)}·${esc(b.title)}</strong>
+          </div>
+          <div class="metrics-3">
+            <div class="info-card"><strong>${km < 1 ? Math.round(km*1000) + " m" : km.toFixed(1) + " km"}</strong><br/>直線距離</div>
+            <div class="info-card"><strong>約 ${mins} 分</strong><br/>跨館交通</div>
+            <div class="info-card"><strong>${km < 1 ? "步行/連通道" : km < 45 ? "捷運" : "高鐵/跨區"}</strong><br/>建議方式</div>
+          </div>
+        `;
+        if (map && routeLayer && hasCoords(a) && hasCoords(b)) {
+          routeLayer.clearLayers();
+          const p1 = [a.lat, a.lng], p2 = [b.lat, b.lng];
+          L.polyline([p1, p2], { color: "#4f46e5", weight: 3.5, dashArray: "8, 8" }).addTo(routeLayer);
+          map.fitBounds(L.latLngBounds([p1, p2]).pad(0.3), { maxZoom: 15 });
+        }
+      }
+
+      function renderMapMarkers(list) {
+        if (!map || !markersLayer) return;
+        markersLayer.clearLayers();
+        const coords = list.filter(hasCoords);
+        coords.forEach((ex) => {
+          const icon = L.divIcon({ className: "", html: '<div class="custom-pin ' + (ex.region === "國內" ? "pin-dom" : "pin-intl") + '">' + (ex.region === "國內" ? "展" : "球") + "</div>", iconSize: [28, 28], iconAnchor: [14, 14] });
+          L.marker([ex.lat, ex.lng], { icon }).bindPopup("<strong>" + esc(ex.title) + "</strong><br/>" + esc(ex.venue)).addTo(markersLayer);
+        });
+        if (coords.length) map.fitBounds(L.latLngBounds(coords.map((e) => [e.lat, e.lng])).pad(0.2), { maxZoom: 12 });
+      }
+
+      window.__initMapReady = function () {
+        const el = document.getElementById("expoMap");
+        if (typeof L === "undefined" || map) return;
+        map = L.map(el, { center: [24.2, 121.0], zoom: 6 });
+        L.tileLayer("https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(map);
+        markersLayer = L.layerGroup().addTo(map);
+        routeLayer = L.layerGroup().addTo(map);
+        new ResizeObserver(() => map.invalidateSize()).observe(el);
+        renderMapMarkers(getFiltered());
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("heroMetaLine").textContent = "僅收錄國內外醫療與照護展覽公告 · 上次更新：" + (payload.meta.lastUpdated || "").slice(0, 10);
+        const months = Array.from(new Set(state.exhibitions.map((e) => (e.startDate || "").slice(0, 7)).filter(Boolean))).sort();
+        const mSel = document.getElementById("monthFilter");
+        months.forEach((m) => { const o = document.createElement("option"); o.value = m; o.textContent = m; mSel.appendChild(o); });
+
+        const opts = state.exhibitions.map((e) => '<option value="' + esc(e.id) + '">' + esc(e.title) + "</option>").join("");
+        ["transitExpoSelect", "routeExpoA", "routeExpoB"].forEach((id) => { document.getElementById(id).innerHTML = opts; });
+        document.getElementById("transitExpoSelect").value = state.transitId;
+        document.getElementById("routeExpoA").value = state.routeAId;
+        document.getElementById("routeExpoB").value = state.routeBId;
+
+        document.getElementById("searchInput").addEventListener("input", (e) => { state.searchQuery = e.target.value; renderCards(); });
+        document.querySelectorAll(".chip-btn[data-kw]").forEach((b) => b.addEventListener("click", () => { document.getElementById("searchInput").value = b.dataset.kw; state.searchQuery = b.dataset.kw; renderCards(); }));
+        document.getElementById("categoryFilters").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-cat]"); if (!b) return;
+          const c = b.dataset.cat;
+          if (c === "all") state.categories.clear();
+          else if (state.categories.has(c)) state.categories.delete(c);
+          else state.categories.add(c);
+          document.querySelectorAll("[data-cat]").forEach((x) => x.classList.toggle("active", x.dataset.cat === "all" ? !state.categories.size : state.categories.has(x.dataset.cat)));
+          renderCards();
+        });
+        document.getElementById("regionFilters").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-region]"); if (!b) return;
+          state.region = b.dataset.region;
+          document.querySelectorAll("[data-region]").forEach((x) => x.classList.toggle("active", x.dataset.region === state.region));
+          renderCards();
+        });
+        ["timeFilter", "monthFilter", "sortOrder"].forEach((id) => document.getElementById(id).addEventListener("change", (e) => {
+          if (id === "timeFilter") state.timeRange = e.target.value;
+          if (id === "monthFilter") state.month = e.target.value;
+          if (id === "sortOrder") state.sortOrder = e.target.value;
+          renderCards();
+        }));
+        document.getElementById("bookmarkOnlyBtn").addEventListener("click", (e) => { state.bookmarkOnly = !state.bookmarkOnly; e.currentTarget.classList.toggle("active", state.bookmarkOnly); renderCards(); });
+        document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { state.viewMode = b.dataset.view; document.querySelectorAll("[data-view]").forEach((x) => x.classList.toggle("active", x === b)); renderCards(); }));
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => { state.categories.clear(); state.region = "all"; state.timeRange = "upcoming"; state.month = "all"; state.searchQuery = ""; state.bookmarkOnly = false; document.getElementById("searchInput").value = ""; renderCards(); });
+
+        document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
+          const tab = b.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((x) => x.classList.toggle("active", x === b));
+          document.getElementById("tabTransit").classList.toggle("hidden", tab !== "transit");
+          document.getElementById("tabPlanner").classList.toggle("hidden", tab !== "planner");
+          if (tab === "planner") renderPlan();
+        }));
+        document.getElementById("transitExpoSelect").addEventListener("change", (e) => { state.transitId = e.target.value; renderTransit(); });
+        document.getElementById("routeExpoA").addEventListener("change", (e) => { state.routeAId = e.target.value; renderPlan(); });
+        document.getElementById("routeExpoB").addEventListener("change", (e) => { state.routeBId = e.target.value; renderPlan(); });
+        document.getElementById("swapRouteBtn").addEventListener("click", () => { const t = state.routeAId; state.routeAId = state.routeBId; state.routeBId = t; document.getElementById("routeExpoA").value = state.routeAId; document.getElementById("routeExpoB").value = state.routeBId; renderPlan(); });
+        document.getElementById("autoBestPairBtn").addEventListener("click", () => { state.routeAId = "atlife-taiwan-2027"; state.routeBId = "taispo-2027"; document.getElementById("routeExpoA").value = state.routeAId; document.getElementById("routeExpoB").value = state.routeBId; renderPlan(); });
+        document.getElementById("clearRouteBtn").addEventListener("click", () => { if (routeLayer) routeLayer.clearLayers(); });
+
+        document.getElementById("expoContainer").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-act]"); if (!b) return;
+          const id = b.dataset.id, act = b.dataset.act;
+          if (act === "bookmark") { if (state.bookmarks.has(id)) state.bookmarks.delete(id); else state.bookmarks.add(id); localStorage.setItem("medcare_expo_bookmarks_v1", JSON.stringify(Array.from(state.bookmarks))); renderCards(); }
+          if (act === "transit") { state.transitId = id; document.getElementById("transitExpoSelect").value = id; renderTransit(); document.getElementById("mapRouteStudio").scrollIntoView({ behavior: "smooth" }); }
+          if (act === "detail") {
+            const ex = state.exhibitions.find((x) => x.id === id); if (!ex) return;
+            document.getElementById("detailBody").innerHTML = '<div class="modal-header-row"><h2 style="margin:0">' + esc(ex.title) + '</h2><button class="btn" onclick="document.getElementById(\'detailModal\').classList.add(\'hidden\')">關閉</button></div><p>' + esc(ex.highlights) + '</p><p><strong>日期：</strong>' + esc(ex.startDate) + ' ~ ' + esc(ex.endDate) + '<br/><strong>地點：</strong>' + esc(ex.venue) + '</p><a class="btn btn-primary" href="' + esc(ex.url) + '" target="_blank" rel="noopener noreferrer">前往官網</a>';
+            document.getElementById("detailModal").classList.remove("hidden");
+          }
+        });
+
+        const liveModal = document.getElementById("liveSearchModal");
+        document.getElementById("openLiveSearchBtn").addEventListener("click", () => liveModal.classList.remove("hidden"));
+        document.getElementById("triggerWebSearchBtn").addEventListener("click", () => { document.getElementById("liveSearchInput").value = document.getElementById("searchInput").value; liveModal.classList.remove("hidden"); });
+        document.getElementById("closeLiveSearchModal").addEventListener("click", () => liveModal.classList.add("hidden"));
+
+        renderCards();
+        renderTransit();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(l);
+      var s = document.createElement("script"); s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.async = true;
+      s.onload = function () { if (window.__initMapReady) window.__initMapReady(); };
+      s.onerror = function () { document.getElementById("expoMap").classList.add("hidden"); document.getElementById("mapFallback").classList.remove("hidden"); };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
